@@ -327,5 +327,73 @@ console.log('ZUVA Supabase bağlantısı hazır.');
   });
 })();
 </script>
+<script>
+async function loadZuvaAdminData() {
+  const { data: userData } = await zuvaDB.auth.getUser();
+  const user = userData.user;
+  if (!user) return;
+
+  const { data: admin } = await zuvaDB
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if (!admin) return;
+
+  const { data: dramas, error } = await zuvaDB
+    .from('dramas')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    document.getElementById('zuvaAdminMessage').textContent =
+      'Diziler yüklenemedi: ' + error.message;
+    return;
+  }
+
+  const ids = dramas.map(d => d.id);
+  let episodes = [];
+
+  if (ids.length) {
+    const result = await zuvaDB
+      .from('episodes')
+      .select('*')
+      .in('drama_id', ids)
+      .order('episode_number');
+
+    if (result.error) {
+      document.getElementById('zuvaAdminMessage').textContent =
+        'Bölümler yüklenemedi: ' + result.error.message;
+      return;
+    }
+    episodes = result.data || [];
+  }
+
+  customDramas = dramas.map(d => ({
+    id: d.id,
+    title: d.title,
+    desc: d.description,
+    category: d.category,
+    published: d.published,
+    episodes: episodes
+      .filter(e => e.drama_id === d.id)
+      .map(e => ({
+        id: e.id,
+        title: e.title,
+        videoUrl: e.video_url,
+        episode_number: e.episode_number,
+        is_free: e.is_free,
+        published: e.published
+      }))
+  }));
+
+  renderAdmin();
+}
+
+zuvaDB.auth.onAuthStateChange((event, session) => {
+  if (session) setTimeout(loadZuvaAdminData, 0);
+});
+</script>
 </body>
 </html>
