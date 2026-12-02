@@ -658,6 +658,7 @@ window.loadVerticalEpisode = async function () {
     'zuva-video-access',
     { body: { episode_id: ep.id } }
   );
+  console.log('ZUVA VIDEO SONUCU:', { data, error });
 
   if (error || !data || !data.video_url) {
     console.error('Video erişim hatası:', error || data);
