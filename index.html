@@ -629,5 +629,46 @@ window.saveEpisode = async function (i) {
   alert('Video yüklendi ve bölüm kaydedildi. Henüz yayınlanmadı.');
 };
 </script>
+<script>
+window.loadVerticalEpisode = async function () {
+  if (!verticalDrama) return;
+
+  const eps = verticalDrama.episodes || [];
+  const ep = eps[verticalIndex];
+  if (!ep) return;
+
+  const v = document.getElementById('verticalVideo');
+
+  v.pause();
+  v.removeAttribute('src');
+  v.load();
+
+  document.getElementById('vpDramaTitle').textContent = verticalDrama.title;
+  document.getElementById('vpEpisodeTitle').textContent =
+    ep.title || ((verticalIndex + 1) + '. Bölüm');
+  document.getElementById('vpCounter').textContent =
+    (verticalIndex + 1) + ' / ' + eps.length;
+
+  if (!ep.id) {
+    alert('Bölüm veritabanı kaydıyla eşleşmiyor.');
+    return;
+  }
+
+  const { data, error } = await zuvaDB.functions.invoke(
+    'zuva-video-access',
+    { body: { episode_id: ep.id } }
+  );
+
+  if (error || !data || !data.video_url) {
+    console.error('Video erişim hatası:', error || data);
+    alert('Video bağlantısı alınamadı. Yönetici erişimini ve bölüm kaydını kontrol et.');
+    return;
+  }
+
+  v.src = data.video_url;
+  v.load();
+  v.play().catch(() => {});
+};
+</script>
 </body>
 </html>
