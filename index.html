@@ -445,5 +445,69 @@ window.addDrama = async function () {
   alert('Dizi Supabase veritabanına kaydedildi. Yayınlanmadı.');
 };
 </script>
+<script>
+window.saveEpisode = async function (i) {
+  const drama = customDramas[i];
+  if (!drama || !drama.id) {
+    alert('Dizi bilgisi bulunamadı.');
+    return;
+  }
+
+  const title = document.getElementById('epTitle').value.trim();
+  const url = document.getElementById('epUrl').value.trim();
+
+  if (!title || !url) {
+    alert('Bölüm adı ve video bağlantısı gerekli.');
+    return;
+  }
+
+  if (!/^https?:\/\//i.test(url)) {
+    alert('Video bağlantısı http:// veya https:// ile başlamalı.');
+    return;
+  }
+
+  const { data: userData } = await zuvaDB.auth.getUser();
+  if (!userData.user) {
+    alert('Yönetici girişi gerekli.');
+    return;
+  }
+
+  const { data: admin } = await zuvaDB
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  if (!admin) {
+    alert('Yönetici yetkin bulunamadı.');
+    return;
+  }
+
+  const episodeNumber = (drama.episodes || []).length + 1;
+
+  const { error } = await zuvaDB
+    .from('episodes')
+    .insert({
+      drama_id: drama.id,
+      episode_number: episodeNumber,
+      title: title,
+      video_url: url,
+      is_free: episodeNumber <= 3,
+      published: false
+    });
+
+  if (error) {
+    alert('Bölüm kaydedilemedi: ' + error.message);
+    return;
+  }
+
+  await loadZuvaAdminData();
+
+  const updatedIndex = customDramas.findIndex(d => d.id === drama.id);
+  if (updatedIndex !== -1) manageEpisodes(updatedIndex);
+
+  alert('Bölüm Supabase’e kaydedildi. Henüz yayınlanmadı.');
+};
+</script>
 </body>
 </html>
