@@ -233,5 +233,16 @@ document.getElementById('admin').insertBefore(
 ); 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const ZUVA_SUPABASE_URL = 'https://nqeuhaenwdvibehfkebi.supabase.co';
+const ZUVA_SUPABASE_KEY = 'sb_publishable_MxYwUciYaC0PWS_bvaTtKw_evpss_-G';
+
+const zuvaDB = window.supabase.createClient(
+  ZUVA_SUPABASE_URL,
+  ZUVA_SUPABASE_KEY
+);
+
+console.log('ZUVA Supabase bağlantısı hazır.');
+</script>
 </body>
 </html>
