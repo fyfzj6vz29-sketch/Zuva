@@ -813,5 +813,74 @@ window.deleteEpisode = async function (i, j) {
   alert('Bölüm ve video dosyası başarıyla silindi.');
 };
 </script>
+<script>
+window.toggleDramaPublished = async function (i) {
+  const drama = customDramas[i];
+
+  if (!drama || !drama.id) {
+    alert('Dizi kaydı bulunamadı.');
+    return;
+  }
+
+  const { data: userData } = await zuvaDB.auth.getUser();
+
+  if (!userData.user) {
+    alert('Yönetici girişi gerekli.');
+    return;
+  }
+
+  const { data: admin } = await zuvaDB
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  if (!admin) {
+    alert('Yönetici yetkin bulunamadı.');
+    return;
+  }
+
+  const nextState = !drama.published;
+
+  const { error } = await zuvaDB
+    .from('dramas')
+    .update({ published: nextState })
+    .eq('id', drama.id);
+
+  if (error) {
+    alert('İşlem başarısız: ' + error.message);
+    return;
+  }
+
+  await loadZuvaAdminData();
+
+  alert(nextState ? 'Dizi yayınlandı.' : 'Dizi yayından kaldırıldı.');
+};
+
+const zuvaOriginalRenderAdmin = window.renderAdmin;
+
+window.renderAdmin = function () {
+  zuvaOriginalRenderAdmin();
+
+  const rows = document.querySelectorAll('#adminList .admin-item');
+
+  rows.forEach((row, i) => {
+    const actions = row.querySelector('.admin-actions');
+    const drama = customDramas[i];
+
+    if (!actions || !drama) return;
+
+    const button = document.createElement('button');
+
+    button.textContent = drama.published
+      ? 'Yayından kaldır'
+      : 'Yayınla';
+
+    button.onclick = () => window.toggleDramaPublished(i);
+
+    actions.insertBefore(button, actions.firstChild);
+  });
+};
+</script>
 </body>
 </html>
