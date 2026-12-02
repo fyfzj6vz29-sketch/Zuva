@@ -253,5 +253,79 @@ console.log('ZUVA Supabase bağlantısı hazır.');
   <button id="zuvaAdminLoginButton" class="primary" style="width:100%;margin-top:16px">Giriş Yap</button>
   <p id="zuvaAdminMessage" style="color:#e9a5dc;font-size:12px"></p>
 </div>
+<script>
+(function () {
+  const loginBox = document.getElementById('zuvaAdminLogin');
+  const adminSection = document.getElementById('admin');
+
+  if (!loginBox || !adminSection || typeof zuvaDB === 'undefined') {
+    console.error('ZUVA yönetici girişi başlatılamadı.');
+    return;
+  }
+
+  adminSection.insertBefore(
+    loginBox,
+    adminSection.querySelector('.admin-notice') || adminSection.firstChild
+  );
+
+  const protectedItems = adminSection.querySelectorAll(
+    '.admin-notice, .admin-box, #adminList, #episodeManager'
+  );
+
+  function showAdmin(isAdmin) {
+    loginBox.style.display = isAdmin ? 'none' : 'block';
+    protectedItems.forEach(item => {
+      item.style.display = isAdmin ? '' : 'none';
+    });
+  }
+
+  async function verifyAdmin(user) {
+    const { data, error } = await zuvaDB
+      .from('admins')
+      .select('user_id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (error || !data) {
+      await zuvaDB.auth.signOut();
+      showAdmin(false);
+      document.getElementById('zuvaAdminMessage').textContent =
+        'Bu hesap yönetici yetkisine sahip değil.';
+      return false;
+    }
+
+    showAdmin(true);
+    if (typeof renderAdmin === 'function') renderAdmin();
+    return true;
+  }
+
+  document.getElementById('zuvaAdminLoginButton')
+    .addEventListener('click', async function () {
+      const email = document.getElementById('zuvaAdminEmail').value.trim();
+      const password = document.getElementById('zuvaAdminPassword').value;
+      const message = document.getElementById('zuvaAdminMessage');
+
+      message.textContent = 'Giriş kontrol ediliyor...';
+
+      const { data, error } = await zuvaDB.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error || !data.user) {
+        message.textContent = 'Giriş başarısız. Bilgilerini kontrol et.';
+        return;
+      }
+
+      await verifyAdmin(data.user);
+    });
+
+  showAdmin(false);
+
+  zuvaDB.auth.getSession().then(({ data }) => {
+    if (data.session) verifyAdmin(data.session.user);
+  });
+})();
+</script>
 </body>
 </html>
