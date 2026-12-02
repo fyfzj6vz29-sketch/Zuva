@@ -905,5 +905,84 @@ window.loadZuvaAdminData = async function () {
   });
 };
 </script>
+<script>
+async function loadZuvaPublicData() {
+  const section = document.getElementById('customSection');
+
+  if (section) section.style.display = 'none';
+
+  const { data: dramas, error } = await zuvaDB
+    .from('dramas')
+    .select('*')
+    .eq('published', true)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('ZUVA dizileri yüklenemedi:', error);
+    return;
+  }
+
+  const ids = (dramas || []).map(d => d.id);
+  let episodes = [];
+
+  if (ids.length) {
+    const result = await zuvaDB
+      .from('episodes')
+      .select('*')
+      .in('drama_id', ids)
+      .eq('published', true)
+      .order('episode_number');
+
+    if (result.error) {
+      console.error('ZUVA bölümleri yüklenemedi:', result.error);
+      return;
+    }
+
+    episodes = result.data || [];
+  }
+
+  customDramas = (dramas || []).map(d => ({
+    id: d.id,
+    title: d.title,
+    desc: d.description,
+    category: d.category,
+    published: d.published,
+    episodes: episodes
+      .filter(e => e.drama_id === d.id)
+      .map(e => ({
+        id: e.id,
+        title: e.title,
+        episode_number: e.episode_number,
+        videoUrl: e.video_url,
+        is_free: e.is_free,
+        published: e.published
+      }))
+  }));
+
+  renderCustomCards();
+}
+
+async function refreshZuvaPublicView() {
+  const { data } = await zuvaDB.auth.getSession();
+
+  if (data.session) {
+    await loadZuvaAdminData();
+  } else {
+    await loadZuvaPublicData();
+  }
+}
+
+refreshZuvaPublicView();
+
+zuvaDB.auth.onAuthStateChange((event, session) => {
+  setTimeout(() => {
+    if (session) {
+      loadZuvaAdminData();
+    } else {
+      loadZuvaPublicData();
+    }
+  }, 0);
+});
+</script>
 </body>
 </html>
