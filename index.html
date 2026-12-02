@@ -738,5 +738,75 @@ window.manageEpisodes = function(i) {
   window.renderEpisodeAdminList(i);
 };
 </script>
+<script>
+window.deleteEpisode = async function (i, j) {
+  const drama = customDramas[i];
+  const episode = drama?.episodes?.[j];
+
+  if (!drama || !episode?.id) {
+    alert('Bölüm kaydı bulunamadı.');
+    return;
+  }
+
+  if (!confirm('Bu bölümü kalıcı olarak silmek istediğine emin misin?')) {
+    return;
+  }
+
+  const { data: userData } = await zuvaDB.auth.getUser();
+
+  if (!userData.user) {
+    alert('Yönetici girişi gerekli.');
+    return;
+  }
+
+  const { data: admin } = await zuvaDB
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  if (!admin) {
+    alert('Yönetici yetkin bulunamadı.');
+    return;
+  }
+
+  const { error } = await zuvaDB
+    .from('episodes')
+    .delete()
+    .eq('id', episode.id);
+
+  if (error) {
+    alert('Bölüm silinemedi: ' + error.message);
+    return;
+  }
+
+  let storageWarning = '';
+
+  if (
+    typeof episode.videoUrl === 'string' &&
+    episode.videoUrl.startsWith(drama.id + '/')
+  ) {
+    const { error: storageError } = await zuvaDB.storage
+      .from('zuva-videos')
+      .remove([episode.videoUrl]);
+
+    if (storageError) {
+      storageWarning = ' Video dosyası Storage alanında kalmış olabilir.';
+    }
+  }
+
+  await loadZuvaAdminData();
+
+  const updatedIndex = customDramas.findIndex(
+    d => d.id === drama.id
+  );
+
+  if (updatedIndex !== -1) {
+    manageEpisodes(updatedIndex);
+  }
+
+  alert('Bölüm veritabanından silindi.' + storageWarning);
+};
+</script>
 </body>
 </html>
