@@ -1150,5 +1150,171 @@ zuvaDB.auth.onAuthStateChange((event, session) => {
   zuvaDB.auth.onAuthStateChange(() => checkAdmin());
 })();
 </script>
+
+<script>
+(function () {
+  const profile = document.getElementById('profile');
+  if (!profile || document.getElementById('zuvaViewerAuth')) return;
+
+  // İzleyici oturumu yönetici oturumundan ayrı tutulur.
+  const viewerDB = window.supabase.createClient(
+    ZUVA_SUPABASE_URL,
+    ZUVA_SUPABASE_KEY,
+    { auth: { storageKey: 'zuva-viewer-auth' } }
+  );
+
+  const panel = document.createElement('div');
+  panel.id = 'zuvaViewerAuth';
+  panel.style.cssText =
+    'margin-top:18px;padding:18px;background:#15101e;border:1px solid #493653;border-radius:16px;color:white';
+
+  panel.innerHTML = `
+    <h3 style="margin-top:0">ZUVA İzleyici Hesabı</h3>
+    <div id="zuvaViewerLoggedOut">
+      <label style="display:block;margin:12px 0 6px">E-posta</label>
+      <input id="zuvaViewerEmail" type="email" autocomplete="email"
+        placeholder="E-posta adresin"
+        style="box-sizing:border-box;width:100%;padding:13px;border-radius:9px;background:#0d0913;color:white;border:1px solid #493653">
+
+      <label style="display:block;margin:12px 0 6px">Şifre</label>
+      <input id="zuvaViewerPassword" type="password" autocomplete="new-password"
+        placeholder="En az 6 karakter"
+        style="box-sizing:border-box;width:100%;padding:13px;border-radius:9px;background:#0d0913;color:white;border:1px solid #493653">
+
+      <button id="zuvaViewerSignup" class="primary"
+        style="width:100%;margin-top:15px">Hesap Oluştur</button>
+      <button id="zuvaViewerLogin" class="secondary"
+        style="width:100%;margin-top:9px">Giriş Yap</button>
+    </div>
+
+    <div id="zuvaViewerLoggedIn" style="display:none">
+      <p>Giriş yapılan hesap:</p>
+      <b id="zuvaViewerAccountEmail"></b>
+      <button id="zuvaViewerLogout" class="secondary"
+        style="width:100%;margin-top:15px">Hesaptan Çıkış Yap</button>
+    </div>
+
+    <p id="zuvaViewerMessage" style="font-size:14px;line-height:1.5"></p>
+  `;
+
+  const adminButton = profile.querySelector(
+    'button[onclick*="showPage(\'admin\')"]'
+  );
+
+  if (adminButton) {
+    profile.insertBefore(panel, adminButton);
+  } else {
+    profile.appendChild(panel);
+  }
+
+  const el = id => document.getElementById(id);
+  const message = el('zuvaViewerMessage');
+
+  function showMessage(text, color) {
+    message.textContent = text;
+    message.style.color = color || '#d7c9e6';
+  }
+
+  function renderViewer(session) {
+    el('zuvaViewerLoggedOut').style.display =
+      session ? 'none' : 'block';
+    el('zuvaViewerLoggedIn').style.display =
+      session ? 'block' : 'none';
+
+    el('zuvaViewerAccountEmail').textContent =
+      session?.user?.email || '';
+  }
+
+  async function signup() {
+    const email = el('zuvaViewerEmail').value.trim();
+    const password = el('zuvaViewerPassword').value;
+
+    if (!email || password.length < 6) {
+      showMessage('Geçerli bir e-posta ve en az 6 karakterli şifre gir.');
+      return;
+    }
+
+    el('zuvaViewerSignup').disabled = true;
+    showMessage('Hesabın oluşturuluyor...');
+
+    const { data, error } = await viewerDB.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    el('zuvaViewerSignup').disabled = false;
+
+    if (error) {
+      showMessage('Kayıt hatası: ' + error.message, '#ff8585');
+      return;
+    }
+
+    if (data.session) {
+      renderViewer(data.session);
+      showMessage('Hesabın oluşturuldu ve giriş yaptın.', '#9ee6b0');
+    } else {
+      showMessage(
+        'Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısına tıkla.'
+      );
+    }
+  }
+
+  async function login() {
+    const email = el('zuvaViewerEmail').value.trim();
+    const password = el('zuvaViewerPassword').value;
+
+    if (!email || !password) {
+      showMessage('E-posta ve şifreni gir.');
+      return;
+    }
+
+    el('zuvaViewerLogin').disabled = true;
+    showMessage('Giriş yapılıyor...');
+
+    const { data, error } = await viewerDB.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    el('zuvaViewerLogin').disabled = false;
+
+    if (error) {
+      showMessage('Giriş yapılamadı: ' + error.message, '#ff8585');
+      return;
+    }
+
+    renderViewer(data.session);
+    showMessage('Başarıyla giriş yaptın.', '#9ee6b0');
+  }
+
+  async function logout() {
+    const { error } = await viewerDB.auth.signOut();
+
+    if (error) {
+      showMessage('Çıkış yapılamadı: ' + error.message, '#ff8585');
+      return;
+    }
+
+    renderViewer(null);
+    showMessage('Hesabından çıkış yaptın.');
+  }
+
+  el('zuvaViewerSignup').addEventListener('click', signup);
+  el('zuvaViewerLogin').addEventListener('click', login);
+  el('zuvaViewerLogout').addEventListener('click', logout);
+
+  viewerDB.auth.onAuthStateChange((_event, session) => {
+    renderViewer(session);
+  });
+
+  viewerDB.auth.getSession().then(({ data }) => {
+    renderViewer(data.session);
+  });
+})();
+</script>
+
 </body>
 </html>
