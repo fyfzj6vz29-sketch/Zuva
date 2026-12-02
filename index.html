@@ -671,5 +671,61 @@ window.loadVerticalEpisode = async function () {
   v.play().catch(() => {});
 };
 </script>
+<script>
+window.renderEpisodeAdminList = function (i) {
+  const d = customDramas[i];
+  const box = document.getElementById('savedEpisodes');
+
+  if (!d || !box) return;
+
+  box.innerHTML = (d.episodes || []).map((e, j) => `
+    <div class="admin-item">
+      <span>
+        ${escapeText(e.title)}
+        — ${e.published ? 'Yayında' : 'Yayında değil'}
+      </span>
+      <button onclick="toggleEpisodePublished(${i}, ${j})">
+        ${e.published ? 'Yayından kaldır' : 'Yayınla'}
+      </button>
+    </div>
+  `).join('') || '<p class="muted">Henüz bölüm yok.</p>';
+};
+
+window.toggleEpisodePublished = async function (i, j) {
+  const drama = customDramas[i];
+  const episode = drama?.episodes?.[j];
+
+  if (!episode?.id) {
+    alert('Bölüm kaydı bulunamadı.');
+    return;
+  }
+
+  const { data: userData } = await zuvaDB.auth.getUser();
+
+  if (!userData.user) {
+    alert('Yönetici girişi gerekli.');
+    return;
+  }
+
+  const nextState = !episode.published;
+
+  const { error } = await zuvaDB
+    .from('episodes')
+    .update({ published: nextState })
+    .eq('id', episode.id);
+
+  if (error) {
+    alert('İşlem başarısız: ' + error.message);
+    return;
+  }
+
+  await loadZuvaAdminData();
+
+  const updatedIndex = customDramas.findIndex(d => d.id === drama.id);
+  if (updatedIndex !== -1) manageEpisodes(updatedIndex);
+
+  alert(nextState ? 'Bölüm yayınlandı.' : 'Bölüm yayından kaldırıldı.');
+};
+</script>
 </body>
 </html>
