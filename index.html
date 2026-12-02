@@ -145,27 +145,34 @@ let activeCustomDrama=null;
 function episodeUnlocked(drama,index){if(index<3)return true;try{return JSON.parse(localStorage.getItem('zuva_unlocked_episodes')||'[]').includes(drama.title+'::'+index)}catch(e){return false}}
 let pendingUnlock=null;
 function requestEpisodeUnlock(drama,index,onUnlocked){
-  if(episodeUnlocked(drama,index))return true;
+  if(episodeUnlocked(drama,index)) return true;
   pendingUnlock={drama,index,onUnlocked};
   const ep=(drama.episodes||[])[index];
-  document.getElementById('paywallEpisode').textContent=(ep?.title||((index+1)+(language==='tr'?'. Bölüm':' Episode')));
+  document.getElementById('paywallEpisode').textContent=ep?.title || ((index+1)+(language==='tr'?'. Bölüm':' Episode'));
   document.getElementById('paywall').classList.add('open');
   document.body.style.overflow='hidden';
   return false;
 }
-function closePaywall(){document.getElementById('paywall').classList.remove('open');document.body.style.overflow=verticalPlayerIsOpen()?'hidden':'';pendingUnlock=null;}
-function verticalPlayerIsOpen(){return document.getElementById('verticalPlayer')?.classList.contains('open');}
+function closePaywall(){
+  document.getElementById('paywall').classList.remove('open');
+  document.body.style.overflow=verticalPlayerIsOpen()?'hidden':'';
+  pendingUnlock=null;
+}
+function verticalPlayerIsOpen(){
+  return !!document.getElementById('verticalPlayer')?.classList.contains('open');
+}
 function unlockWithDemoAd(){
-  if(!pendingUnlock)return;
+  if(!pendingUnlock) return;
   const {drama,index,onUnlocked}=pendingUnlock;
-  let keys=[];try{keys=JSON.parse(localStorage.getItem('zuva_unlocked_episodes')||'[]')}catch(e){}
+  let keys=[];
+  try{keys=JSON.parse(localStorage.getItem('zuva_unlocked_episodes')||'[]')}catch(e){keys=[];}
   keys.push(drama.title+'::'+index);
   localStorage.setItem('zuva_unlocked_episodes',JSON.stringify([...new Set(keys)]));
   document.getElementById('paywall').classList.remove('open');
   pendingUnlock=null;
-  if(typeof onUnlocked==='function')onUnlocked();
+  if(typeof onUnlocked==='function') onUnlocked();
   else document.body.style.overflow=verticalPlayerIsOpen()?'hidden':'';
-}catch(e){}keys.push(drama.title+'::'+index);localStorage.setItem('zuva_unlocked_episodes',JSON.stringify([...new Set(keys)]));return true}
+}
 function openCustomDrama(i){const d=customDramas[i];if(!d)return;activeCustomDrama=d;document.getElementById('detailTitle').textContent=d.title;document.getElementById('detailDesc').textContent=d.desc|| (language==='tr'?'Bu dizinin açıklaması henüz eklenmedi.':'No description has been added yet.');document.getElementById('detailMeta').textContent='ZUVA YAPIMLARI • '+d.category;const ep=document.getElementById('episodes');ep.innerHTML='';const eps=Array.isArray(d.episodes)?d.episodes:[];if(!eps.length){ep.innerHTML='<p class="muted">'+(language==='tr'?'Henüz bölüm eklenmemiş.':'No episodes have been added yet.')+'</p>';}eps.forEach((episode,idx)=>{const unlocked=episodeUnlocked(d,idx);const row=document.createElement('div');row.className='episode';row.innerHTML='<div class="ep-img">'+(unlocked?'▶':'🔒')+'</div><div><b>'+escapeText(episode.title||((idx+1)+(language==='tr'?'. Bölüm':' Episode')))+'</b><small>'+(idx<3?(language==='tr'?'Ücretsiz':'Free'):unlocked?(language==='tr'?'Açıldı':'Unlocked'):(language==='tr'?'Reklam izleyerek aç':'Unlock by watching an ad'))+'</small></div><button>'+(unlocked?(language==='tr'?'İzle':'Play'):(language==='tr'?'Reklamla Aç':'Watch Ad'))+'</button>';row.querySelector('button').onclick=()=>{const play=()=>{if(episode.videoUrl){startVerticalPlayer(idx)}else{alert(language==='tr'?'Bu bölüm için henüz video bağlantısı eklenmedi.':'No video link has been added for this episode yet.')}};if(!requestEpisodeUnlock(d,idx,play))return;play();};ep.appendChild(row)});showPage('drama')}
 function openPlayer(n){document.getElementById('playerTitle').textContent=(activeCustomDrama?activeCustomDrama.title:(language==='tr'?'Sonsuz Aşk':'Endless Love'))+' • '+n+(language==='tr'?'. Bölüm':' Episode');document.getElementById('player').classList.add('open')}
 let verticalDrama=null,verticalIndex=0,touchStartY=0;
