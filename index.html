@@ -687,6 +687,9 @@ window.renderEpisodeAdminList = function (i) {
       <button onclick="toggleEpisodePublished(${i}, ${j})">
         ${e.published ? 'Yayından kaldır' : 'Yayınla'}
       </button>
+      <button onclick="deleteEpisode(${i}, ${j})">
+  Sil
+</button>
     </div>
   `).join('') || '<p class="muted">Henüz bölüm yok.</p>';
 };
