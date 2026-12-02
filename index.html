@@ -114,7 +114,7 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:12;background:rgba(15,10,20,.
     <p class="paywall-sub" data-tr="İzlemeye devam etmek için aşağıdaki yöntemlerden birini seç." data-en="Choose one of the options below to continue watching.">İzlemeye devam etmek için aşağıdaki yöntemlerden birini seç.</p>
     <div class="paywall-balance"><span data-tr="Seçili bölüm:" data-en="Selected episode:">Seçili bölüm:</span> <b id="paywallEpisode">4. Bölüm</b><br><span data-tr="Erişim seçenekleri" data-en="Access options">Erişim seçenekleri</span></div>
     <div class="paywall-choice">
-      <h3 data-tr="🎬 Reklam izleyerek aç" data-en="🎬 Watch an ad to unlock">🎬 Reklam izleyerek aç</h3>
+      <h3 data-tr="🎬 Reklam sistemi yakında" data-en="🎬 Watch an ad to unlock">🎬 Reklam izleyerek aç</h3>
       <p data-tr="Kısa bir reklamı tamamlayarak bu bölüme eriş. Şu an demo modunda reklam yerine deneme onayı gösterilir." data-en="Complete a short ad to access this episode. In this demo, a test confirmation is shown instead of a real ad.">Kısa bir reklamı tamamlayarak bu bölüme eriş. Şu an demo modunda reklam yerine deneme onayı gösterilir.</p>
       <button class="paywall-action" onclick="unlockWithDemoAd()" data-tr="Reklamla ücretsiz aç" data-en="Unlock free with ad">Reklamla ücretsiz aç</button>
     </div>
@@ -162,16 +162,9 @@ function verticalPlayerIsOpen(){
   return !!document.getElementById('verticalPlayer')?.classList.contains('open');
 }
 function unlockWithDemoAd(){
-  if(!pendingUnlock) return;
-  const {drama,index,onUnlocked}=pendingUnlock;
-  let keys=[];
-  try{keys=JSON.parse(localStorage.getItem('zuva_unlocked_episodes')||'[]')}catch(e){keys=[];}
-  keys.push(drama.title+'::'+index);
-  localStorage.setItem('zuva_unlocked_episodes',JSON.stringify([...new Set(keys)]));
-  document.getElementById('paywall').classList.remove('open');
-  pendingUnlock=null;
-  if(typeof onUnlocked==='function') onUnlocked();
-  else document.body.style.overflow=verticalPlayerIsOpen()?'hidden':'';
+  alert(language === 'tr'
+    ? 'Gerçek reklam sistemi henüz bağlı değil. Bu bölüm şu anda açılamaz.'
+    : 'The real ad system is not connected yet. This episode cannot be opened right now.');
 }
 function openCustomDrama(i){const d=customDramas[i];if(!d)return;activeCustomDrama=d;document.getElementById('detailTitle').textContent=d.title;document.getElementById('detailDesc').textContent=d.desc|| (language==='tr'?'Bu dizinin açıklaması henüz eklenmedi.':'No description has been added yet.');document.getElementById('detailMeta').textContent='ZUVA YAPIMLARI • '+d.category;const ep=document.getElementById('episodes');ep.innerHTML='';const eps=Array.isArray(d.episodes)?d.episodes:[];if(!eps.length){ep.innerHTML='<p class="muted">'+(language==='tr'?'Henüz bölüm eklenmemiş.':'No episodes have been added yet.')+'</p>';}eps.forEach((episode,idx)=>{const unlocked=episodeUnlocked(d,idx);const row=document.createElement('div');row.className='episode';row.innerHTML='<div class="ep-img">'+(unlocked?'▶':'🔒')+'</div><div><b>'+escapeText(episode.title||((idx+1)+(language==='tr'?'. Bölüm':' Episode')))+'</b><small>'+(idx<3?(language==='tr'?'Ücretsiz':'Free'):unlocked?(language==='tr'?'Açıldı':'Unlocked'):(language==='tr'?'Reklam izleyerek aç':'Unlock by watching an ad'))+'</small></div><button>'+(unlocked?(language==='tr'?'İzle':'Play'):(language==='tr'?'Reklamla Aç':'Watch Ad'))+'</button>';row.querySelector('button').onclick=()=>{const play=()=>{if(episode.videoUrl){startVerticalPlayer(idx)}else{alert(language==='tr'?'Bu bölüm için henüz video bağlantısı eklenmedi.':'No video link has been added for this episode yet.')}};if(!requestEpisodeUnlock(d,idx,play))return;play();};ep.appendChild(row)});showPage('drama')}
 function openPlayer(n){document.getElementById('playerTitle').textContent=(activeCustomDrama?activeCustomDrama.title:(language==='tr'?'Sonsuz Aşk':'Endless Love'))+' • '+n+(language==='tr'?'. Bölüm':' Episode');document.getElementById('player').classList.add('open')}
