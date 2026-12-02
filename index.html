@@ -198,6 +198,39 @@ function deleteDrama(i){customDramas.splice(i,1);localStorage.setItem('zuva_demo
 function renderCustomCards(){const sec=document.getElementById('customSection'),box=document.getElementById('customCards');if(!sec||!box)return;sec.style.display=customDramas.length?'block':'none';box.innerHTML=customDramas.map((d,i)=>'<div class="card" role="button" tabindex="0" onclick="openCustomDrama('+i+')" style="cursor:pointer"><div class="poster" style="--art:linear-gradient(145deg,#813cff,#251b39)"><strong>'+escapeText(d.title)+'</strong></div><small>'+escapeText(d.category)+'</small></div>').join('')}
 const oldShowPage=showPage;showPage=function(id,btn){oldShowPage(id,btn);if(id==='admin')renderAdmin()};
 renderCustomCards();
+// ZUVA kayıtlarını JSON olarak yedekle
+function backupZuvaData() {
+  const backup = {
+    dramas: localStorage.getItem('zuva_demo_dramas'),
+    unlockedEpisodes: localStorage.getItem('zuva_unlocked_episodes'),
+    backupDate: new Date().toISOString()
+  };
+
+  const file = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: 'application/json' }
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'zuva-yedek.json';
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+const backupButton = document.createElement('button');
+backupButton.className = 'primary';
+backupButton.textContent = '⬇ ZUVA Verilerini Yedekle';
+backupButton.style.cssText = 'display:block;width:100%;margin:15px 0;padding:15px';
+backupButton.onclick = backupZuvaData;
+
+document.getElementById('admin').insertBefore(
+  backupButton,
+  document.getElementById('adminList')
+); 
 </script>
 </body>
 </html>
