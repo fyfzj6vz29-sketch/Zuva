@@ -748,7 +748,7 @@ window.deleteEpisode = async function (i, j) {
     return;
   }
 
-  if (!confirm('Bu bölümü kalıcı olarak silmek istediğine emin misin?')) {
+  if (!confirm('Bu bölümü ve video dosyasını kalıcı olarak silmek istiyor musun?')) {
     return;
   }
 
@@ -770,29 +770,34 @@ window.deleteEpisode = async function (i, j) {
     return;
   }
 
+  const filePath = episode.videoUrl;
+
+  if (
+    typeof filePath !== 'string' ||
+    !filePath.startsWith(drama.id + '/') ||
+    filePath.includes('://')
+  ) {
+    alert('Video dosya yolu geçersiz. Kayıt silinmedi.');
+    return;
+  }
+
+  const { error: storageError } = await zuvaDB.storage
+    .from('zuva-videos')
+    .remove([filePath]);
+
+  if (storageError) {
+    alert('Video dosyası silinemedi: ' + storageError.message);
+    return;
+  }
+
   const { error } = await zuvaDB
     .from('episodes')
     .delete()
     .eq('id', episode.id);
 
   if (error) {
-    alert('Bölüm silinemedi: ' + error.message);
+    alert('Video silindi ancak bölüm kaydı silinemedi: ' + error.message);
     return;
-  }
-
-  let storageWarning = '';
-
-  if (
-    typeof episode.videoUrl === 'string' &&
-    episode.videoUrl.startsWith(drama.id + '/')
-  ) {
-    const { error: storageError } = await zuvaDB.storage
-      .from('zuva-videos')
-      .remove([episode.videoUrl]);
-
-    if (storageError) {
-      storageWarning = ' Video dosyası Storage alanında kalmış olabilir.';
-    }
   }
 
   await loadZuvaAdminData();
@@ -805,7 +810,7 @@ window.deleteEpisode = async function (i, j) {
     manageEpisodes(updatedIndex);
   }
 
-  alert('Bölüm veritabanından silindi.' + storageWarning);
+  alert('Bölüm ve video dosyası başarıyla silindi.');
 };
 </script>
 </body>
