@@ -52,6 +52,31 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:12;background:rgba(15,10,20,.
 .vp-side button{width:48px;height:48px;padding:0;font-size:20px;border-radius:50%}
 .vp-counter{font-size:10px;text-shadow:0 2px 8px #000}
 @media(min-width:700px){#verticalPlayer{background:#050408}#verticalPlayer video{width:min(100%,460px);left:50%;transform:translateX(-50%)}.vp-top,.vp-bottom{width:min(100% - 32px,430px);left:50%;right:auto;transform:translateX(-50%)}.vp-side{right:calc(50% - 250px)}}
+
+/* V12: in-app episode paywall */
+#paywall{position:fixed;inset:0;z-index:12000;display:none;overflow:auto;background:linear-gradient(180deg,rgba(5,4,9,.97),#09070d 45%,#171018);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+#paywall.open{display:block}
+.paywall-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.paywall-back{border:0;background:#29212f;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px}
+.paywall-brand{font-weight:900;letter-spacing:4px;color:#fff}
+.paywall-brand span{color:#ec35bd}
+.paywall-content{max-width:520px;margin:0 auto}
+.paywall-kicker{color:#e8b5d7;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:12px 0}
+.paywall-content h2{font-size:30px;line-height:1.15;margin:8px 0 10px}
+.paywall-sub{color:#b9aebf;line-height:1.5;margin:0 0 24px}
+.paywall-balance{background:#211a22;border:1px solid #463344;border-radius:18px;padding:17px;margin-bottom:16px;color:#d6cbd7;line-height:1.6}
+.paywall-choice{border:1px solid #51394f;border-radius:18px;background:linear-gradient(135deg,#21121d,#17131e);padding:18px;margin:13px 0}
+.paywall-choice h3{margin:0 0 7px;font-size:19px}
+.paywall-choice p{margin:0 0 14px;color:#b8aaba;font-size:14px;line-height:1.45}
+.paywall-action{width:100%;border:0;border-radius:13px;padding:15px 16px;font-size:16px;font-weight:800;color:white;background:linear-gradient(100deg,#ed32b7,#813cff)}
+.paywall-secondary{background:#29212f;border:1px solid #65436a}
+.paywall-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.paywall-plan{border:1px solid #55414f;border-radius:14px;padding:14px;background:#17131b}
+.paywall-plan b{display:block;font-size:19px;margin-bottom:5px}
+.paywall-plan small{color:#b9aebf;line-height:1.4}
+.paywall-foot{font-size:12px;color:#8f8494;line-height:1.5;margin-top:18px}
+@media(max-width:380px){.paywall-content h2{font-size:26px}.paywall-plans{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -73,10 +98,38 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:12;background:rgba(15,10,20,.
 <section id="favorites" class="page"><h2 data-tr="Favorilerim" data-en="My Favorites">Favorilerim</h2><p class="muted" data-tr="Beğendiğin diziler burada görünecek." data-en="Your saved dramas will appear here.">Beğendiğin diziler burada görünecek.</p></section>
 <section id="profile" class="page"><h2 data-tr="Profilim" data-en="My Profile">Profilim</h2><div class="wide"><div class="thumb">Z</div><div><b data-tr="ZUVA izleyicisi" data-en="ZUVA viewer">ZUVA izleyicisi</b><p data-tr="Hoş geldin! Profil özellikleri yakında." data-en="Welcome! Profile features coming soon.">Hoş geldin! Profil özellikleri yakında.</p></div></div><p class="muted" data-tr="Bu sürüm bir önizleme prototipidir. Hesap ve ödeme özellikleri henüz etkin değildir." data-en="This is a preview prototype. Accounts and payments are not enabled yet.">Bu sürüm bir önizleme prototipidir. Hesap ve ödeme özellikleri henüz etkin değildir.</p><button class="secondary" onclick="showPage('admin')" style="margin-top:12px" data-tr="⚙ Yönetici Paneli (Demo)" data-en="⚙ Admin Panel (Demo)">⚙ Yönetici Paneli (Demo)</button></section>
 <section id="admin" class="page"><button onclick="showPage('profile')" style="background:none;border:0;color:#d7c9e6;padding:0 0 15px" data-tr="← Profile dön" data-en="← Back to profile">← Profile dön</button><h2 data-tr="Yönetici Paneli" data-en="Admin Panel">Yönetici Paneli</h2><div class="admin-notice" data-tr="Bu yalnızca prototip yönetim ekranıdır. Eklediğin diziler ve bölümler bu cihazın tarayıcısında saklanır. Henüz güvenli yönetici girişi veya çevrimiçi veritabanı yoktur; diğer izleyicilere görünmez." data-en="This is only a prototype admin screen. Dramas you add are stored in this browser on this device. There is no secure admin login or online database yet; other viewers will not see them.">Bu yalnızca prototip yönetim ekranıdır. Eklediğin diziler ve bölümler bu cihazın tarayıcısında saklanır. Henüz güvenli yönetici girişi veya çevrimiçi veritabanı yoktur; diğer izleyicilere görünmez.</div><div class="admin-box"><h3 data-tr="Yeni dizi ekle" data-en="Add a drama">Yeni dizi ekle</h3><label data-tr="Dizi adı" data-en="Drama title">Dizi adı</label><input id="newTitle" placeholder="Örn. Kayıp Zaman"><label data-tr="Kısa açıklama" data-en="Short description">Kısa açıklama</label><textarea id="newDesc" placeholder="Dizinin kısa konusu..."></textarea><label data-tr="Kategori" data-en="Category">Kategori</label><select id="newCategory"><option value="Dram">Dram / Drama</option><option value="Romantik">Romantik / Romance</option><option value="Gerilim">Gerilim / Thriller</option><option value="İntikam">İntikam / Revenge</option></select><button class="primary" onclick="addDrama()" data-tr="＋ Diziyi Kaydet" data-en="＋ Save Drama">＋ Diziyi Kaydet</button></div><h3 data-tr="Eklediğin diziler" data-en="Your dramas">Eklediğin diziler</h3><div id="adminList"><p class="muted" data-tr="Henüz dizi eklemedin." data-en="You haven't added any dramas yet.">Henüz dizi eklemedin.</p></div><div id="episodeManager" style="scroll-margin-top:85px"></div></section>
-<section id="drama" class="page"><button onclick="showPage('home')" style="background:none;border:0;color:#d7c9e6;padding:0 0 15px" data-tr="← Geri" data-en="← Back">← Geri</button><div class="detail-art"><h1 id="detailTitle" data-tr="Sonsuz Aşk" data-en="Endless Love">Sonsuz Aşk</h1></div><p class="muted" id="detailDesc" data-tr="Zengin bir ailenin sakladığı sırlar, iki yabancının hayatını beklenmedik şekilde birleştirir." data-en="Secrets hidden by a wealthy family unexpectedly bring two strangers together.">Zengin bir ailenin sakladığı sırlar, iki yabancının hayatını beklenmedik şekilde birleştirir.</p><p id="detailMeta" style="font-size:11px;color:#d7b4e8">★ 4.8　•　Romance　•　Drama</p><div id="inlinePlayer" class="inline-player" style="display:none"><div class="inline-player-head"><strong id="inlinePlayerTitle">ZUVA • Oynatılıyor</strong><button type="button" onclick="closeInlinePlayer()" aria-label="Videoyu kapat">×</button></div><video id="inlineVideo" controls playsinline preload="metadata"></video></div><h3 data-tr="Bölümler" data-en="Episodes">Bölümler</h3><div id="episodes"></div><p class="note" data-tr="İlk 3 bölüm ücretsiz. Sonraki bölümler reklam simülasyonuyla açılır; gerçek reklam gösterilmez." data-en="First 3 episodes are free. Later episodes unlock through an ad simulation; no real ad is shown.">İlk 3 bölüm ücretsiz. Sonraki bölümler reklam simülasyonuyla açılır; gerçek reklam gösterilmez.</p></section>
+<section id="drama" class="page"><button onclick="showPage('home')" style="background:none;border:0;color:#d7c9e6;padding:0 0 15px" data-tr="← Geri" data-en="← Back">← Geri</button><div class="detail-art"><h1 id="detailTitle" data-tr="Sonsuz Aşk" data-en="Endless Love">Sonsuz Aşk</h1></div><p class="muted" id="detailDesc" data-tr="Zengin bir ailenin sakladığı sırlar, iki yabancının hayatını beklenmedik şekilde birleştirir." data-en="Secrets hidden by a wealthy family unexpectedly bring two strangers together.">Zengin bir ailenin sakladığı sırlar, iki yabancının hayatını beklenmedik şekilde birleştirir.</p><p id="detailMeta" style="font-size:11px;color:#d7b4e8">★ 4.8　•　Romance　•　Drama</p><div id="inlinePlayer" class="inline-player" style="display:none"><div class="inline-player-head"><strong id="inlinePlayerTitle">ZUVA • Oynatılıyor</strong><button type="button" onclick="closeInlinePlayer()" aria-label="Videoyu kapat">×</button></div><video id="inlineVideo" controls playsinline preload="metadata"></video></div><h3 data-tr="Bölümler" data-en="Episodes">Bölümler</h3><div id="episodes"></div><p class="note" data-tr="İlk 3 bölüm ücretsiz. Sonraki bölümler reklam veya ileride sunulacak VIP/jeton seçenekleriyle açılabilir." data-en="First 3 episodes are free. Later episodes can be unlocked with an ad or future VIP/coin options.">İlk 3 bölüm ücretsiz. Sonraki bölümler reklam veya ileride sunulacak VIP/jeton seçenekleriyle açılabilir.</p></section>
 </main>
 <nav><button class="active" onclick="showPage('home',this)"><i>⌂</i><span data-tr="Keşfet" data-en="Discover">Keşfet</span></button><button onclick="showPage('categories',this)"><i>▦</i><span data-tr="Kategoriler" data-en="Genres">Kategoriler</span></button><button onclick="showPage('favorites',this)"><i>♡</i><span data-tr="Favoriler" data-en="Favorites">Favoriler</span></button><button onclick="showPage('profile',this)"><i>◉</i><span data-tr="Profilim" data-en="Profile">Profilim</span></button></nav>
 <div id="player"><button class="close" onclick="closePlayer()">×</button><div class="video-mock" id="videoMock"><div class="play">▶</div><h2 id="playerTitle">Sonsuz Aşk</h2><p data-tr="Video örnek alanı" data-en="Video preview area">Video preview area</p><p class="muted" data-tr="Gerçek dizi videoları eklendiğinde burada oynatılacak." data-en="Your drama videos will play here once added.">Gerçek dizi videoları eklendiğinde burada oynatılacak.</p></div><video id="realVideo" controls playsinline style="display:none;width:min(100%,420px);max-height:75vh;background:#000;border-radius:14px"></video><p class="muted">ZUVA • Preview</p></div>
+
+<div id="paywall" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+  <div class="paywall-top">
+    <button class="paywall-back" onclick="closePaywall()" aria-label="Kapat">×</button>
+    <div class="paywall-brand">ZU<span>V</span>A</div>
+  </div>
+  <div class="paywall-content">
+    <div class="paywall-kicker" data-tr="ZUVA ÖZEL ERİŞİM" data-en="ZUVA ACCESS">ZUVA ÖZEL ERİŞİM</div>
+    <h2 id="paywallTitle" data-tr="Bu bölümün kilidini aç" data-en="Unlock this episode">Bu bölümün kilidini aç</h2>
+    <p class="paywall-sub" data-tr="İzlemeye devam etmek için aşağıdaki yöntemlerden birini seç." data-en="Choose one of the options below to continue watching.">İzlemeye devam etmek için aşağıdaki yöntemlerden birini seç.</p>
+    <div class="paywall-balance"><span data-tr="Seçili bölüm:" data-en="Selected episode:">Seçili bölüm:</span> <b id="paywallEpisode">4. Bölüm</b><br><span data-tr="Erişim seçenekleri" data-en="Access options">Erişim seçenekleri</span></div>
+    <div class="paywall-choice">
+      <h3 data-tr="🎬 Reklam izleyerek aç" data-en="🎬 Watch an ad to unlock">🎬 Reklam izleyerek aç</h3>
+      <p data-tr="Kısa bir reklamı tamamlayarak bu bölüme eriş. Şu an demo modunda reklam yerine deneme onayı gösterilir." data-en="Complete a short ad to access this episode. In this demo, a test confirmation is shown instead of a real ad.">Kısa bir reklamı tamamlayarak bu bölüme eriş. Şu an demo modunda reklam yerine deneme onayı gösterilir.</p>
+      <button class="paywall-action" onclick="unlockWithDemoAd()" data-tr="Reklamla ücretsiz aç" data-en="Unlock free with ad">Reklamla ücretsiz aç</button>
+    </div>
+    <div class="paywall-choice">
+      <h3 data-tr="⭐ Jeton veya VIP ile aç" data-en="⭐ Unlock with coins or VIP">⭐ Jeton veya VIP ile aç</h3>
+      <p data-tr="İleride jeton paketleri ve VIP üyelik burada sunulacak. Bu prototipte satın alma etkin değildir." data-en="Coin packages and VIP membership will be offered here later. Purchases are not enabled in this prototype.">İleride jeton paketleri ve VIP üyelik burada sunulacak. Bu prototipte satın alma etkin değildir.</p>
+      <div class="paywall-plans">
+        <div class="paywall-plan"><b data-tr="Jeton paketleri" data-en="Coin packages">Jeton paketleri</b><small data-tr="Bölümleri tek tek aç" data-en="Unlock episodes individually">Bölümleri tek tek aç</small></div>
+        <div class="paywall-plan"><b>VIP</b><small data-tr="Uygun dizilere sınırsız erişim" data-en="Unlimited access to eligible dramas">Uygun dizilere sınırsız erişim</small></div>
+      </div>
+    </div>
+    <p class="paywall-foot" data-tr="Demo bilgilendirmesi: Gerçek reklam, ödeme veya abonelik işlemi yapılmaz. Gerçek satın alma özelliği daha sonra güvenli uygulama içi ödeme altyapısıyla ve gerekli veli onayıyla kurulmalıdır." data-en="Demo notice: No real ad, payment, or subscription is processed. Real purchases must later use secure in-app purchase infrastructure and appropriate guardian approval.">Demo bilgilendirmesi: Gerçek reklam, ödeme veya abonelik işlemi yapılmaz. Gerçek satın alma özelliği daha sonra güvenli uygulama içi ödeme altyapısıyla ve gerekli veli onayıyla kurulmalıdır.</p>
+  </div>
+</div>
+
 <div id="verticalPlayer" aria-label="ZUVA vertical episode player">
   <video id="verticalVideo" playsinline controls preload="metadata"></video>
   <div class="vp-top"><button type="button" onclick="closeVerticalPlayer()">× Kapat</button><div class="vp-brand">ZUVA</div></div>
@@ -90,13 +143,35 @@ function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classL
 function openDrama(){showPage('drama')}
 let activeCustomDrama=null;
 function episodeUnlocked(drama,index){if(index<3)return true;try{return JSON.parse(localStorage.getItem('zuva_unlocked_episodes')||'[]').includes(drama.title+'::'+index)}catch(e){return false}}
-function requestEpisodeUnlock(drama,index){if(episodeUnlocked(drama,index))return true;const ok=confirm(language==='tr'?'Bu bölüm kilitli. Bu prototipte gerçek reklam gösterilmez. Deneme amaçlı reklam izlenmiş gibi kilidi açalım mı?':'This episode is locked. No real ad is shown in this prototype. Unlock it as a simulated ad view?');if(!ok)return false;let keys=[];try{keys=JSON.parse(localStorage.getItem('zuva_unlocked_episodes')||'[]')}catch(e){}keys.push(drama.title+'::'+index);localStorage.setItem('zuva_unlocked_episodes',JSON.stringify([...new Set(keys)]));return true}
-function openCustomDrama(i){const d=customDramas[i];if(!d)return;activeCustomDrama=d;document.getElementById('detailTitle').textContent=d.title;document.getElementById('detailDesc').textContent=d.desc|| (language==='tr'?'Bu dizinin açıklaması henüz eklenmedi.':'No description has been added yet.');document.getElementById('detailMeta').textContent='ZUVA YAPIMLARI • '+d.category;const ep=document.getElementById('episodes');ep.innerHTML='';const eps=Array.isArray(d.episodes)?d.episodes:[];if(!eps.length){ep.innerHTML='<p class="muted">'+(language==='tr'?'Henüz bölüm eklenmemiş.':'No episodes have been added yet.')+'</p>';}eps.forEach((episode,idx)=>{const unlocked=episodeUnlocked(d,idx);const row=document.createElement('div');row.className='episode';row.innerHTML='<div class="ep-img">'+(unlocked?'▶':'🔒')+'</div><div><b>'+escapeText(episode.title||((idx+1)+(language==='tr'?'. Bölüm':' Episode')))+'</b><small>'+(idx<3?(language==='tr'?'Ücretsiz':'Free'):unlocked?(language==='tr'?'Açıldı':'Unlocked'):(language==='tr'?'Reklam izleyerek aç':'Unlock by watching an ad'))+'</small></div><button>'+(unlocked?(language==='tr'?'İzle':'Play'):(language==='tr'?'Reklamla Aç':'Watch Ad'))+'</button>';row.querySelector('button').onclick=()=>{if(!requestEpisodeUnlock(d,idx))return;if(episode.videoUrl){startVerticalPlayer(idx)}else{alert(language==='tr'?'Bu bölüm için henüz video bağlantısı eklenmedi.':'No video link has been added for this episode yet.')}};ep.appendChild(row)});showPage('drama')}
+let pendingUnlock=null;
+function requestEpisodeUnlock(drama,index,onUnlocked){
+  if(episodeUnlocked(drama,index))return true;
+  pendingUnlock={drama,index,onUnlocked};
+  const ep=(drama.episodes||[])[index];
+  document.getElementById('paywallEpisode').textContent=(ep?.title||((index+1)+(language==='tr'?'. Bölüm':' Episode')));
+  document.getElementById('paywall').classList.add('open');
+  document.body.style.overflow='hidden';
+  return false;
+}
+function closePaywall(){document.getElementById('paywall').classList.remove('open');document.body.style.overflow=verticalPlayerIsOpen()?'hidden':'';pendingUnlock=null;}
+function verticalPlayerIsOpen(){return document.getElementById('verticalPlayer')?.classList.contains('open');}
+function unlockWithDemoAd(){
+  if(!pendingUnlock)return;
+  const {drama,index,onUnlocked}=pendingUnlock;
+  let keys=[];try{keys=JSON.parse(localStorage.getItem('zuva_unlocked_episodes')||'[]')}catch(e){}
+  keys.push(drama.title+'::'+index);
+  localStorage.setItem('zuva_unlocked_episodes',JSON.stringify([...new Set(keys)]));
+  document.getElementById('paywall').classList.remove('open');
+  pendingUnlock=null;
+  if(typeof onUnlocked==='function')onUnlocked();
+  else document.body.style.overflow=verticalPlayerIsOpen()?'hidden':'';
+}catch(e){}keys.push(drama.title+'::'+index);localStorage.setItem('zuva_unlocked_episodes',JSON.stringify([...new Set(keys)]));return true}
+function openCustomDrama(i){const d=customDramas[i];if(!d)return;activeCustomDrama=d;document.getElementById('detailTitle').textContent=d.title;document.getElementById('detailDesc').textContent=d.desc|| (language==='tr'?'Bu dizinin açıklaması henüz eklenmedi.':'No description has been added yet.');document.getElementById('detailMeta').textContent='ZUVA YAPIMLARI • '+d.category;const ep=document.getElementById('episodes');ep.innerHTML='';const eps=Array.isArray(d.episodes)?d.episodes:[];if(!eps.length){ep.innerHTML='<p class="muted">'+(language==='tr'?'Henüz bölüm eklenmemiş.':'No episodes have been added yet.')+'</p>';}eps.forEach((episode,idx)=>{const unlocked=episodeUnlocked(d,idx);const row=document.createElement('div');row.className='episode';row.innerHTML='<div class="ep-img">'+(unlocked?'▶':'🔒')+'</div><div><b>'+escapeText(episode.title||((idx+1)+(language==='tr'?'. Bölüm':' Episode')))+'</b><small>'+(idx<3?(language==='tr'?'Ücretsiz':'Free'):unlocked?(language==='tr'?'Açıldı':'Unlocked'):(language==='tr'?'Reklam izleyerek aç':'Unlock by watching an ad'))+'</small></div><button>'+(unlocked?(language==='tr'?'İzle':'Play'):(language==='tr'?'Reklamla Aç':'Watch Ad'))+'</button>';row.querySelector('button').onclick=()=>{const play=()=>{if(episode.videoUrl){startVerticalPlayer(idx)}else{alert(language==='tr'?'Bu bölüm için henüz video bağlantısı eklenmedi.':'No video link has been added for this episode yet.')}};if(!requestEpisodeUnlock(d,idx,play))return;play();};ep.appendChild(row)});showPage('drama')}
 function openPlayer(n){document.getElementById('playerTitle').textContent=(activeCustomDrama?activeCustomDrama.title:(language==='tr'?'Sonsuz Aşk':'Endless Love'))+' • '+n+(language==='tr'?'. Bölüm':' Episode');document.getElementById('player').classList.add('open')}
 let verticalDrama=null,verticalIndex=0,touchStartY=0;
 function startVerticalPlayer(index){if(!activeCustomDrama||!Array.isArray(activeCustomDrama.episodes)||!activeCustomDrama.episodes.length)return;verticalDrama=activeCustomDrama;verticalIndex=Math.max(0,Math.min(index,verticalDrama.episodes.length-1));loadVerticalEpisode();document.getElementById('verticalPlayer').classList.add('open');document.body.style.overflow='hidden';}
 function loadVerticalEpisode(){if(!verticalDrama)return;const eps=verticalDrama.episodes||[],ep=eps[verticalIndex];if(!ep)return;const v=document.getElementById('verticalVideo');v.pause();v.src=ep.videoUrl;v.load();document.getElementById('vpDramaTitle').textContent=verticalDrama.title;document.getElementById('vpEpisodeTitle').textContent=ep.title||((verticalIndex+1)+(language==='tr'?'. Bölüm':' Episode'));document.getElementById('vpCounter').textContent=(verticalIndex+1)+' / '+eps.length;v.play().catch(()=>{});}
-function stepVerticalEpisode(direction){if(!verticalDrama)return;const next=verticalIndex+direction;if(next<0||next>=verticalDrama.episodes.length){if(direction>0)alert(language==='tr'?'Şimdilik son bölümdesin.':'You are on the latest episode.');return;}if(!requestEpisodeUnlock(verticalDrama,next))return;verticalIndex=next;loadVerticalEpisode();}
+function stepVerticalEpisode(direction){if(!verticalDrama)return;const next=verticalIndex+direction;if(next<0||next>=verticalDrama.episodes.length){if(direction>0)alert(language==='tr'?'Şimdilik son bölümdesin.':'You are on the latest episode.');return;}const go=()=>{verticalIndex=next;loadVerticalEpisode();};if(!requestEpisodeUnlock(verticalDrama,next,go))return;go();}
 function closeVerticalPlayer(){const box=document.getElementById('verticalPlayer'),v=document.getElementById('verticalVideo');v.pause();v.removeAttribute('src');v.load();box.classList.remove('open');document.body.style.overflow='';}
 const verticalBox=document.getElementById('verticalPlayer');verticalBox.addEventListener('touchstart',e=>{touchStartY=e.changedTouches[0].clientY},{passive:true});verticalBox.addEventListener('touchend',e=>{const delta=touchStartY-e.changedTouches[0].clientY;if(Math.abs(delta)>65){stepVerticalEpisode(delta>0?1:-1)}},{passive:true});
 function playVideoUrl(url,title){const box=document.getElementById('inlinePlayer'),v=document.getElementById('inlineVideo');const old=document.getElementById('realVideo');if(old){old.pause();old.removeAttribute('src');old.load()}box.style.display='block';document.getElementById('inlinePlayerTitle').textContent=title;v.pause();v.src=url;v.load();box.scrollIntoView({behavior:'smooth',block:'center'});v.play().catch(()=>{});}function closeInlinePlayer(){const box=document.getElementById('inlinePlayer'),v=document.getElementById('inlineVideo');v.pause();v.removeAttribute('src');v.load();box.style.display='none';}
