@@ -509,5 +509,125 @@ window.saveEpisode = async function (i) {
   alert('Bölüm Supabase’e kaydedildi. Henüz yayınlanmadı.');
 };
 </script>
+<script>
+window.manageEpisodes = function (i) {
+  const d = customDramas[i];
+  if (!d) return;
+  if (!Array.isArray(d.episodes)) d.episodes = [];
+
+  const box = document.getElementById('episodeManager');
+
+  box.innerHTML = `
+    <div class="episode-admin">
+      <h3>Bölüm yönetimi: ${escapeText(d.title)}</h3>
+
+      <div class="episode-field">
+        <label>Bölüm adı</label>
+        <input id="epTitle" type="text" placeholder="Örn. 1. Bölüm">
+      </div>
+
+      <div class="episode-field">
+        <label>Video dosyası (MP4)</label>
+        <input id="epFile" type="file" accept="video/mp4">
+      </div>
+
+      <p class="muted">En fazla 50 MB MP4 video seçebilirsin.</p>
+
+      <button class="primary episode-save" onclick="saveEpisode(${i})">
+        ＋ Videoyu yükle ve bölümü kaydet
+      </button>
+
+      <div id="savedEpisodes"></div>
+    </div>
+  `;
+
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  renderEpisodeAdminList(i);
+};
+
+window.saveEpisode = async function (i) {
+  const drama = customDramas[i];
+  const title = document.getElementById('epTitle').value.trim();
+  const file = document.getElementById('epFile').files[0];
+
+  if (!drama || !drama.id) {
+    alert('Dizi bulunamadı.');
+    return;
+  }
+
+  if (!title || !file) {
+    alert('Bölüm adı ve video dosyası gerekli.');
+    return;
+  }
+
+  if (file.type !== 'video/mp4') {
+    alert('Lütfen MP4 video seç.');
+    return;
+  }
+
+  if (file.size > 50 * 1024 * 1024) {
+    alert('Video 50 MB sınırını aşamaz.');
+    return;
+  }
+
+  const { data: userData } = await zuvaDB.auth.getUser();
+
+  if (!userData.user) {
+    alert('Yönetici girişi gerekli.');
+    return;
+  }
+
+  const { data: admin } = await zuvaDB
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  if (!admin) {
+    alert('Yönetici yetkin bulunamadı.');
+    return;
+  }
+
+  const episodeNumber = drama.episodes.length + 1;
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const filePath = drama.id + '/' + crypto.randomUUID() + '-' + safeName;
+
+  const { error: uploadError } = await zuvaDB.storage
+    .from('zuva-videos')
+    .upload(filePath, file, {
+      contentType: 'video/mp4',
+      upsert: false
+    });
+
+  if (uploadError) {
+    alert('Video yüklenemedi: ' + uploadError.message);
+    return;
+  }
+
+  const { error } = await zuvaDB
+    .from('episodes')
+    .insert({
+      drama_id: drama.id,
+      episode_number: episodeNumber,
+      title: title,
+      video_url: filePath,
+      is_free: episodeNumber <= 3,
+      published: false
+    });
+
+  if (error) {
+    await zuvaDB.storage.from('zuva-videos').remove([filePath]);
+    alert('Bölüm kaydedilemedi: ' + error.message);
+    return;
+  }
+
+  await loadZuvaAdminData();
+
+  const updatedIndex = customDramas.findIndex(d => d.id === drama.id);
+  if (updatedIndex !== -1) manageEpisodes(updatedIndex);
+
+  alert('Video yüklendi ve bölüm kaydedildi. Henüz yayınlanmadı.');
+};
+</script>
 </body>
 </html>
