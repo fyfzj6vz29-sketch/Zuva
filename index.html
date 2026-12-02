@@ -1067,5 +1067,51 @@ zuvaDB.auth.onAuthStateChange((event, session) => {
   heading.insertAdjacentElement('afterend', button);
 })();
 </script>
+<script>
+(async function () {
+  const admin = document.getElementById('admin');
+  const heading = admin?.querySelector('h2');
+  if (!admin || !heading) return;
+
+  ['zuvaLogoutButton', 'zuvaLogoutButton2', 'zuvaLogoutFinal']
+    .forEach(id => document.getElementById(id)?.remove());
+
+  const button = document.createElement('button');
+  button.id = 'zuvaLogoutFinal';
+  button.textContent = 'Yönetici Oturumunu Kapat';
+  button.style.cssText = 'display:none;width:100%;margin:12px 0 20px;padding:13px;background:#813cff;color:white;border:0;border-radius:10px;font-weight:bold';
+  heading.insertAdjacentElement('afterend', button);
+
+  async function checkAdmin() {
+    button.style.display = 'none';
+
+    const { data } = await zuvaDB.auth.getSession();
+    if (!data.session) return;
+
+    const { data: record } = await zuvaDB
+      .from('admins')
+      .select('user_id')
+      .eq('user_id', data.session.user.id)
+      .maybeSingle();
+
+    if (record) button.style.display = 'block';
+  }
+
+  button.onclick = async function () {
+    const { error } = await zuvaDB.auth.signOut();
+    if (error) {
+      alert('Çıkış yapılamadı: ' + error.message);
+      return;
+    }
+    location.reload();
+  };
+
+  await checkAdmin();
+
+  zuvaDB.auth.onAuthStateChange(() => {
+    checkAdmin();
+  });
+})();
+</script>
 </body>
 </html>
