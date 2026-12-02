@@ -31,7 +31,7 @@ jobs:
       - name: Archive iOS project
         run: |
           cd ios/App
-          xcodebuild -project App.xcodeproj \
+          xcodebuild -workspace App.xcworkspace \ \
             -scheme App \
             -sdk iphoneos \
             -configuration Release \
