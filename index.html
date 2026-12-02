@@ -727,5 +727,13 @@ window.toggleEpisodePublished = async function (i, j) {
   alert(nextState ? 'Bölüm yayınlandı.' : 'Bölüm yayından kaldırıldı.');
 };
 </script>
+<script>
+const zuvaOldManageEpisodes = window.manageEpisodes;
+
+window.manageEpisodes = function(i) {
+  zuvaOldManageEpisodes(i);
+  window.renderEpisodeAdminList(i);
+};
+</script>
 </body>
 </html>
