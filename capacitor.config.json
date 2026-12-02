@@ -1,1 +1,12 @@
-
+{
+  "appId": "com.zuva.app",
+  "appName": "ZUVA",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#0B0B0F"
+    }
+  }
+}
