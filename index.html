@@ -142,7 +142,9 @@ function toggleLang(){language=language==='tr'?'en':'tr';document.documentElemen
 function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
 function openDrama(){showPage('drama')}
 let activeCustomDrama=null;
-function episodeUnlocked(drama,index){if(index<3)return true;try{return JSON.parse(localStorage.getItem('zuva_unlocked_episodes')||'[]').includes(drama.title+'::'+index)}catch(e){return false}}
+function episodeUnlocked(drama,index){
+  return index < 3;
+}
 let pendingUnlock=null;
 function requestEpisodeUnlock(drama,index,onUnlocked){
   if(episodeUnlocked(drama,index)) return true;
