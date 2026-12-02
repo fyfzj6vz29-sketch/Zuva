@@ -1007,5 +1007,38 @@ zuvaDB.auth.onAuthStateChange((event, session) => {
   loginBox.appendChild(button);
 })();
 </script>
+<script>
+(async function () {
+  const adminSection = document.getElementById('admin');
+  if (!adminSection || document.getElementById('zuvaLogoutButton2')) return;
+
+  const button = document.createElement('button');
+  button.id = 'zuvaLogoutButton2';
+  button.textContent = 'Yönetici Oturumunu Kapat';
+  button.style.cssText = 'display:none;margin:15px;padding:12px;background:#813cff;color:white;border:0;border-radius:10px;width:calc(100% - 30px)';
+
+  button.onclick = async function () {
+    const { error } = await zuvaDB.auth.signOut();
+    if (error) {
+      alert('Çıkış yapılamadı: ' + error.message);
+      return;
+    }
+    location.reload();
+  };
+
+  adminSection.appendChild(button);
+
+  const { data } = await zuvaDB.auth.getSession();
+  if (data.session) {
+    const { data: admin } = await zuvaDB
+      .from('admins')
+      .select('user_id')
+      .eq('user_id', data.session.user.id)
+      .maybeSingle();
+
+    if (admin) button.style.display = 'block';
+  }
+})();
+</script>
 </body>
 </html>
