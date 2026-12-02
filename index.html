@@ -395,5 +395,55 @@ zuvaDB.auth.onAuthStateChange((event, session) => {
   if (session) setTimeout(loadZuvaAdminData, 0);
 });
 </script>
+<script>
+window.addDrama = async function () {
+  const title = document.getElementById('newTitle').value.trim();
+  const desc = document.getElementById('newDesc').value.trim();
+  const category = document.getElementById('newCategory').value;
+
+  if (!title) {
+    alert('Lütfen dizi adı yaz.');
+    return;
+  }
+
+  const { data: userData } = await zuvaDB.auth.getUser();
+  if (!userData.user) {
+    alert('Önce yönetici girişi yapmalısın.');
+    return;
+  }
+
+  const { data: admin } = await zuvaDB
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  if (!admin) {
+    alert('Yönetici yetkin bulunamadı.');
+    return;
+  }
+
+  const { error } = await zuvaDB
+    .from('dramas')
+    .insert({
+      title: title,
+      description: desc,
+      category: category,
+      published: false
+    });
+
+  if (error) {
+    alert('Dizi kaydedilemedi: ' + error.message);
+    return;
+  }
+
+  document.getElementById('newTitle').value = '';
+  document.getElementById('newDesc').value = '';
+
+  await loadZuvaAdminData();
+
+  alert('Dizi Supabase veritabanına kaydedildi. Yayınlanmadı.');
+};
+</script>
 </body>
 </html>
