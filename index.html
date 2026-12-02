@@ -882,5 +882,28 @@ window.renderAdmin = function () {
   });
 };
 </script>
+<script>
+const zuvaLoadAdminOriginal = window.loadZuvaAdminData;
+
+window.loadZuvaAdminData = async function () {
+  await zuvaLoadAdminOriginal();
+
+  document.querySelectorAll('#adminList .admin-item').forEach((row, i) => {
+    const drama = customDramas[i];
+    const actions = row.querySelector('.admin-actions');
+
+    if (!drama || !actions) return;
+
+    if (actions.querySelector('.drama-publish-button')) return;
+
+    const button = document.createElement('button');
+    button.className = 'drama-publish-button';
+    button.textContent = drama.published ? 'Yayından kaldır' : 'Yayınla';
+    button.onclick = () => window.toggleDramaPublished(i);
+
+    actions.insertBefore(button, actions.firstChild);
+  });
+};
+</script>
 </body>
 </html>
