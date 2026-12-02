@@ -244,5 +244,14 @@ const zuvaDB = window.supabase.createClient(
 
 console.log('ZUVA Supabase bağlantısı hazır.');
 </script>
+<div id="zuvaAdminLogin" style="display:none;padding:20px;background:#15101e;border:1px solid #493653;border-radius:16px;margin:15px">
+  <h3 style="color:white">ZUVA Yönetici Girişi</h3>
+  <label style="display:block;color:#ddd;margin:12px 0 6px">E-posta</label>
+  <input id="zuvaAdminEmail" type="email" autocomplete="username" placeholder="E-posta adresin" style="width:100%;padding:13px;border-radius:9px;background:#0d0913;color:white;border:1px solid #493653">
+  <label style="display:block;color:#ddd;margin:12px 0 6px">Şifre</label>
+  <input id="zuvaAdminPassword" type="password" autocomplete="current-password" placeholder="Şifren" style="width:100%;padding:13px;border-radius:9px;background:#0d0913;color:white;border:1px solid #493653">
+  <button id="zuvaAdminLoginButton" class="primary" style="width:100%;margin-top:16px">Giriş Yap</button>
+  <p id="zuvaAdminMessage" style="color:#e9a5dc;font-size:12px"></p>
+</div>
 </body>
 </html>
