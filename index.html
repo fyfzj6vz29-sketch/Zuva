@@ -984,5 +984,28 @@ zuvaDB.auth.onAuthStateChange((event, session) => {
   }, 0);
 });
 </script>
+<script>
+(function () {
+  const loginBox = document.getElementById('zuvaAdminLogin');
+  if (!loginBox || document.getElementById('zuvaLogoutButton')) return;
+
+  const button = document.createElement('button');
+  button.id = 'zuvaLogoutButton';
+  button.textContent = 'Yönetici Oturumunu Kapat';
+
+  button.onclick = async function () {
+    const { error } = await zuvaDB.auth.signOut();
+
+    if (error) {
+      alert('Çıkış yapılamadı: ' + error.message);
+      return;
+    }
+
+    location.reload();
+  };
+
+  loginBox.appendChild(button);
+})();
+</script>
 </body>
 </html>
