@@ -46,7 +46,17 @@ h1,h2,h3,p{overflow-wrap:anywhere}
 .gold-button{color:#21172b;background:linear-gradient(110deg,#fff0c9,#d8ae62);box-shadow:0 8px 24px #d8ae6233}echips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}
 .section-head h2{font:19px Georgia,serif;margin:0}
 .chips{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;padding:0 0 5px;scrollbar-width:none}
-.chip{flex:0 0 auto;white-space:nowrap;padding:7px 11px;border:1px solid #4a3856;border-radius:22px;background:#17111f;color:#d8cddd;font-size:10px}
+.chip{
+  flex:0 0 auto;
+  white-space:nowrap;
+  padding:8px 14px;
+  border:1px solid #4a3856;
+  border-radius:5px;
+  background:#17111f;
+  color:#d8cddd;
+  font-size:11px;
+  transition:all .25s ease;
+}
 .chip.selected{background:linear-gradient(110deg,#59304f,#35204e);border-color:#e6c27a88;color:#fff}
 .cards{display:flex;gap:13px;overflow:auto;padding:0 0 9px;scrollbar-width:none}
 .card{flex:0 0 150px;min-width:0;cursor:pointer}
@@ -399,7 +409,6 @@ input:focus, textarea:focus, select:focus {
 
 <section id="home" class="page active">
   <div class="section">
-    <div class="section-head"><h2>Kategoriler</h2></div>
     <div class="chips" id="homeCategories">
       <button class="chip selected" onclick="filterCategory('Tümü',this)">Tümü</button>
       <button class="chip" onclick="filterCategory('Romantik',this)">Romantik</button>
