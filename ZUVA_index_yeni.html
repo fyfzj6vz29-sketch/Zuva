@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08060d">
+<meta name="description" content="ZUVA — Kısa diziler, sonsuz hikâyeler.">
+<title>ZUVA — Stories That Never End</title>
+<style>
+:root{--bg:#08060d;--panel:#120d19;--panel2:#1b1325;--gold:#e6c27a;--gold2:#fff0c9;--violet:#8757ff;--pink:#e64bc4;--text:#fff9ff;--muted:#b8aabe;--line:rgba(230,194,122,.17);--safe-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:0 0 calc(84px + var(--safe-bottom));color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#45234f 0%,transparent 48%),radial-gradient(ellipse at 100% 45%,rgba(91,43,116,.15),transparent 45%),var(--bg)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none!important}
+header{height:70px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:rgba(10,7,15,.88);border-bottom:1px solid var(--line);box-shadow:0 12px 35px #0005;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.brand-wrap{cursor:pointer;user-select:none}
+.brand{font-size:27px;line-height:1;font-weight:950;letter-spacing:4px;background:linear-gradient(110deg,#fff 5%,#f6e4b6 35%,#fff 52%,#d9b7ff 78%,#fff 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 4.5s ease-in-out infinite;position:relative}
+.brand span{color:transparent}
+@keyframes shine{0%,100%{background-position:100% center}50%{background-position:0% center}}
+.tag{margin-top:4px;font-size:8px;letter-spacing:2.3px;color:#d6c3df}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang{padding:7px 11px;border:1px solid #e6c27a55;border-radius:22px;background:linear-gradient(135deg,#21172b,#120d19);color:#fff;font-size:10px;font-weight:800}
+.avatar{width:37px;height:37px;border:1px solid #f6e4b6bb;border-radius:50%;display:grid;place-items:center;overflow:hidden;color:#fff;font-weight:900;background:linear-gradient(145deg,#e8c982,#9b6cda 52%,#4b2c6d);box-shadow:0 0 0 4px #e6c27a14,0 5px 20px #8452ff3d}
+.avatar img{width:100%;height:100%;object-fit:cover}
+main{width:min(100%,850px);margin:0 auto}
+.page{display:none;padding:18px 16px 28px;animation:pageIn .3s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+h1,h2,h3,p{overflow-wrap:anywhere}
+.page-title{font:29px/1.08 Georgia,serif;margin:5px 0 7px;letter-spacing:-.5px}
+.page-sub{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 20px}
+.hero{position:relative;min-height:430px;margin:14px 14px 25px;border:1px solid #e6c27a30;border-radius:25px;overflow:hidden;background:radial-gradient(ellipse at 72% 20%,#b36b9b 0%,#593354 26%,#24172f 57%,#0d0a13 100%);box-shadow:0 22px 55px #0008}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff17 48%,transparent 65%),linear-gradient(0deg,#08060d 0%,#08060d00 78%);animation:heroGlow 9s ease-in-out infinite}
+.hero:after{content:"";position:absolute;width:180px;height:280px;right:12%;top:26px;border-radius:110px 110px 25px 25px;background:linear-gradient(145deg,#ffe5f433,#170d2508);transform:rotate(8deg);filter:blur(1px);box-shadow:0 0 80px #e6a6da25}
+@keyframes heroGlow{0%,100%{background-position:0 0,0 0}50%{background-position:100% 0,0 0}}
+.hero-content{position:absolute;z-index:2;left:23px;right:23px;bottom:25px}
+.eyebrow{font-size:9px;letter-spacing:2.5px;color:#f2d18d;font-weight:900}
+.hero h1{font:clamp(42px,12vw,64px)/.92 Georgia,serif;margin:12px 0;color:#fff7ed;text-shadow:0 4px 25px #0008}
+.hero p{max-width:330px;color:#e5d9e9;font-size:13px;line-height:1.55;margin:0 0 19px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.primary,.secondary,.gold-button{border:0;border-radius:25px;padding:12px 18px;font-size:12px;font-weight:850;transition:transform .2s,box-shadow .2s}
+.primary{color:#fff;background:linear-gradient(105deg,#e64bc4,#8757ff);box-shadow:0 8px 26px #a52b8b55}
+.secondary{color:#fff;background:#ffffff18;border:1px solid #ffffff42;backdrop-filter:blur(10px)}
+.gold-button{color:#21172b;background:linear-gradient(110deg,#fff0c9,#d8ae62);box-shadow:0 8px 24px #d8ae6233}
+button:active{transform:scale(.97)}
+.section{padding:0 17px;margin:0 0 24px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.section-head h2{font:22px Georgia,serif;margin:0}
+.section-head button{border:0;background:none;color:#e7c37b;font-size:11px}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar,.cards::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:9px 14px;border:1px solid #4a3856;border-radius:22px;background:#17111f;color:#d8cddd;font-size:11px}
+.chip.selected{background:linear-gradient(110deg,#59304f,#35204e);border-color:#e6c27a88;color:#fff}
+.cards{display:flex;gap:13px;overflow:auto;padding:0 0 9px;scrollbar-width:none}
+.card{flex:0 0 150px;min-width:0;cursor:pointer}
+.poster{height:205px;border:1px solid #e6c27a2d;border-radius:15px;position:relative;overflow:hidden;display:flex;align-items:end;padding:13px;background:var(--art,radial-gradient(circle at 70% 20%,#9a5482,#24172f 70%));box-shadow:0 13px 28px #0006}
+.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050408f2,transparent 68%),linear-gradient(130deg,transparent 34%,#ffffff17 50%,transparent 64%)}
+.poster:after{content:"";position:absolute;width:120px;height:150px;right:-25px;top:-20px;border-radius:50%;background:#ffffff24;filter:blur(22px)}
+.poster strong{position:relative;z-index:1;font:22px/.98 Georgia,serif;text-shadow:0 2px 10px #000}
+.card-meta{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin:8px 2px 0}
+.card-meta b{color:#e9d5a9;font-weight:700}
+.wide{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(130deg,#1a1223,#100c17);padding:10px;border:1px solid var(--line);border-radius:15px;margin:9px 0;cursor:pointer}
+.thumb{height:78px;border-radius:11px;background:var(--art,linear-gradient(135deg,#74365f,#21162f));display:grid;place-items:center;font:26px Georgia,serif;color:#fff}
+.wide b{font-size:13px}.wide p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.4}.arrow{color:var(--gold);font-size:23px;padding:0 4px}
+.empty{padding:26px 18px;text-align:center;background:#ffffff08;border:1px dashed #e6c27a3d;border-radius:16px;color:var(--muted);font-size:12px;line-height:1.6}
+.search{width:100%;padding:13px 15px;border:1px solid #594366;border-radius:13px;background:#100b17;color:#fff;outline:none;margin:4px 0 15px}
+.search:focus,input:focus,textarea:focus,select:focus{border-color:#d6b56f!important;box-shadow:0 0 0 3px #e6c27a16}
+.tabs{display:flex;gap:7px;padding:5px;background:#100b17;border:1px solid var(--line);border-radius:14px;margin:13px 0 16px}
+.tab{flex:1;border:0;border-radius:10px;padding:10px 7px;background:transparent;color:#a99bb5;font-size:11px;font-weight:800}
+.tab.active{background:linear-gradient(110deg,#53304d,#302044);color:#fff;box-shadow:inset 0 0 0 1px #e6c27a44}
+.drama-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.drama-grid .card{width:100%;min-width:0}
+.detail-art{min-height:265px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 70% 20%,#b14f85,#382341 58%,#11101b);display:flex;align-items:end;padding:22px;position:relative;overflow:hidden}
+.detail-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08060d,transparent 78%)}
+.detail-art h1{position:relative;z-index:1;font:42px Georgia,serif;margin:0;text-shadow:0 3px 18px #000}
+.detail-meta{font-size:11px;color:#e6c27a;margin:10px 0}
+.episode{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #ffffff12}
+.ep-img{width:76px;height:56px;flex:0 0 76px;border-radius:9px;background:linear-gradient(135deg,#67375f,#20162c);display:grid;place-items:center;font-size:20px}
+.episode-copy{flex:1;min-width:0}.episode-copy b{font-size:12px}.episode-copy small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.episode button{background:#28182f;color:#f4d38f;border:1px solid #a57b4d66;border-radius:20px;padding:9px 11px;font-size:10px;font-weight:800}
+.inline-player{margin:16px 0 20px;padding:12px;background:#120d19;border:1px solid #493653;border-radius:16px}
+.inline-player-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12px}
+.inline-player-head button{border:1px solid #63306c;background:#28182f;color:#ffc2ec;border-radius:50%;width:32px;height:32px;font-size:20px}
+.inline-player video{display:block;width:100%;max-height:65vh;aspect-ratio:16/9;background:#000;border-radius:10px}
+#verticalPlayer{display:none;position:fixed;inset:0;z-index:500;background:#050408;color:#fff;overflow:hidden;touch-action:pan-y}
+#verticalPlayer.open{display:block}
+#verticalPlayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#050408}
+#verticalPlayer:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0008,transparent 24%,transparent 65%,#000a)}
+.vp-top,.vp-bottom,.vp-side{position:absolute;z-index:2}
+.vp-top{top:calc(14px + env(safe-area-inset-top));left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vp-top button,.vp-side button{border:1px solid #ffffff44;border-radius:24px;background:#17101dbb;color:#fff;padding:10px 14px;font-weight:800}
+.vp-bottom{left:18px;right:76px;bottom:calc(26px + var(--safe-bottom));text-shadow:0 2px 8px #000}
+.vp-bottom h2{font:28px Georgia,serif;margin:0 0 6px}.vp-bottom p{margin:0;font-size:13px;color:#eee}
+.vp-hint{font-size:11px!important;color:#e6dce9!important;margin-top:10px!important}
+.vp-side{right:14px;bottom:calc(100px + var(--safe-bottom));display:flex;flex-direction:column;gap:12px;align-items:center}
+.vp-side button{width:48px;height:48px;padding:0;font-size:20px;border-radius:50%}.vp-counter{font-size:10px;text-shadow:0 2px 8px #000}
+#paywall{position:fixed;inset:0;z-index:600;display:none;overflow:auto;background:linear-gradient(180deg,#050409f7,#09070d 45%,#171018);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 18px calc(28px + var(--safe-bottom))}
+#paywall.open{display:block}
+.paywall-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.paywall-back{border:0;background:#29212f;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px}
+.paywall-brand{font-weight:900;letter-spacing:4px;color:#fff}.paywall-content{max-width:520px;margin:0 auto}
+.paywall-kicker{color:#e8c986;font-size:12px;letter-spacing:2px;margin:12px 0}
+.paywall-content h2{font:31px Georgia,serif;line-height:1.15;margin:8px 0 10px}
+.paywall-sub{color:#b9aebf;line-height:1.5;margin:0 0 24px}
+.paywall-choice,.surface{border:1px solid #51394f;border-radius:18px;background:linear-gradient(135deg,#21121d,#17131e);padding:17px;margin:13px 0}
+.paywall-choice h3{margin:0 0 7px;font-size:17px}.paywall-choice p{margin:0 0 14px;color:#b8aaba;font-size:13px;line-height:1.5}
+.paywall-action{width:100%;border:0;border-radius:13px;padding:14px 16px;font-size:14px;font-weight:800;color:white;background:linear-gradient(100deg,#ed32b7,#813cff)}
+.note{text-align:center;color:#94889d;font-size:10px;line-height:1.5;margin:15px 0}
+.profile-card{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(130deg,#21172b,#100b17);margin:15px 0}
+.profile-photo{width:66px;height:66px;flex:0 0 66px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#e8c982,#9b6cda 52%,#4b2c6d);border:2px solid #f6e4b6aa;font-size:24px;font-weight:900}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.profile-card h3{font:21px Georgia,serif;margin:0 0 5px}.profile-card p{font-size:11px;color:var(--muted);margin:0}
+.form-card{padding:17px;border:1px solid var(--line);border-radius:17px;background:#120d19;margin:14px 0}
+.form-card h3{font:20px Georgia,serif;margin:0 0 12px}
+.form-card label,.admin-box label{display:block;font-size:11px;color:#d9c9e5;margin:12px 0 6px}
+.form-card input,.form-card textarea,.admin-box input,.admin-box textarea,.admin-box select,.admin-login input{width:100%;padding:12px;border:1px solid #493653;border-radius:10px;background:#0d0913;color:white;outline:none;font-size:14px}
+.form-card input[type=file],.admin-box input[type=file]{padding:9px}
+.form-card button{width:100%;margin-top:12px}
+.wallet{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px;border-radius:17px;border:1px solid #e6c27a55;background:linear-gradient(120deg,#3c2a30,#21172d 65%,#1a1230);margin:15px 0}
+.wallet small{display:block;color:#ddc9ad;font-size:10px;letter-spacing:1px}.wallet strong{font:30px Georgia,serif;color:#ffe6a9}
+.reward-week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.reward-day{min-height:91px;border:1px solid #5a465c;border-radius:13px;background:#17111f;padding:9px 5px;text-align:center}
+.reward-day b{display:block;font-size:10px;color:#d9c9e5}.reward-day strong{display:block;font:19px Georgia,serif;color:#f3d58d;margin:8px 0 4px}.reward-day small{font-size:9px;color:#a99bb5}
+.reward-day.claimed{border-color:#7ab98d;background:#13221b}.reward-day.today{border-color:#e6c27a;box-shadow:0 0 0 2px #e6c27a22}
+.task-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff12}
+.task-row b{display:block;font-size:12px}.task-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}
+.task-row button{border:1px solid #a57b4d66;border-radius:20px;padding:8px 12px;background:#2a1c2d;color:#f1d28d;font-size:10px;font-weight:800;white-space:nowrap}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 4px calc(8px + var(--safe-bottom));background:rgba(13,9,18,.96);border-top:1px solid var(--line);backdrop-filter:blur(20px)}
+nav button{display:grid;justify-items:center;gap:4px;border:0;background:none;color:#91869d;font-size:9px;font-weight:700;padding:3px 1px}
+nav button.active{color:#f0d08c}
+nav i{font-style:normal;font-size:20px;line-height:1.1}
+.admin-box{background:#120d19;border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0}
+.admin-box textarea{min-height:72px;resize:vertical}
+.admin-box .primary{margin-top:14px;width:100%}
+.admin-notice{background:#21172b;border:1px solid #5a3a70;border-radius:12px;padding:11px;color:#d9c9e5;font-size:11px;line-height:1.5}
+.admin-item{padding:12px 0;border-bottom:1px solid #ffffff14;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-actions{display:flex;gap:7px;flex-wrap:wrap}
+.admin-actions button,.admin-item button{background:#32162d;border:1px solid #71325f;color:#ffc2ec;border-radius:12px;padding:8px 10px;font-size:10px}
+.episode-admin{margin-top:10px;padding:14px;background:#100b17;border:1px solid #493653;border-radius:12px}
+.episode-admin label{display:block;font-size:12px;color:#d9c9e5;margin:14px 0 6px}
+.episode-admin input{display:block;width:100%;padding:12px;margin:5px 0 12px;background:#0d0913;border:1px solid #493653;color:#fff;border-radius:10px;min-height:46px}
+.episode-admin button{margin-top:8px}
+.admin-login{padding:18px;background:#15101e;border:1px solid #493653;border-radius:16px;margin:15px 0}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-bottom));transform:translateX(-50%);z-index:900;max-width:90%;padding:12px 16px;border-radius:14px;background:#251a2e;border:1px solid #e6c27a66;color:#fff;font-size:12px;box-shadow:0 10px 35px #0009;display:none}
+.toast.show{display:block;animation:pageIn .2s ease}
+@media(min-width:700px){.hero{margin-top:20px}.cards{gap:16px}.card{flex-basis:170px}.poster{height:230px}.drama-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.reward-week{grid-template-columns:repeat(7,minmax(0,1fr))}#verticalPlayer video{width:min(100%,460px);left:50%;transform:translateX(-50%)}}
+@media(max-width:370px){.hero{min-height:390px}.reward-week{grid-template-columns:repeat(4,minmax(0,1fr))}.task-row{align-items:flex-start}.page{padding-left:13px;padding-right:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-wrap" onclick="showPage('home')" role="button" aria-label="ZUVA ana sayfa">
+    <div class="brand">ZUVA</div><div class="tag">STORIES THAT NEVER END</div>
+  </div>
+  <div class="header-right">
+    <span class="lang" id="langBtn" aria-label="Uygulama dili">TR</span>
+    <button class="avatar" id="headerAvatar" onclick="showPage('profile')" aria-label="Profil">Z</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">ZUVA ORIGINALS • SHORT DRAMA</div>
+      <h1>Her bölümde<br>yeni bir dünya.</h1>
+      <p>Kısa hikâyeler, büyük duygular. Sana özel dizileri keşfet ve kaldığın yerden devam et.</p>
+      <div class="actions">
+        <button class="primary" onclick="openFirstDrama()">▶ Keşfetmeye Başla</button>
+        <button class="secondary" onclick="showPage('featured')">✦ Öne Çıkanlar</button>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head"><h2>Kategoriler</h2></div>
+    <div class="chips" id="homeCategories">
+      <button class="chip selected" onclick="filterCategory('Tümü',this)">Tümü</button>
+      <button class="chip" onclick="filterCategory('Romantik',this)">Romantik</button>
+      <button class="chip" onclick="filterCategory('Dram',this)">Dram</button>
+      <button class="chip" onclick="filterCategory('Gerilim',this)">Gerilim</button>
+      <button class="chip" onclick="filterCategory('İntikam',this)">İntikam</button>
+    </div>
+  </div>
+  <div class="section" id="homeDramaSection">
+    <div class="section-head"><h2>Sana Özel</h2><button onclick="showPage('featured')">Tümünü gör</button></div>
+    <div class="cards" id="homeDramaCards"><div class="empty">Diziler yükleniyor…</div></div>
+  </div>
+  <div class="section">
+    <div class="section-head"><h2>Kaldığın Yerden</h2><button onclick="showPage('mylist')">Geçmişim</button></div>
+    <div id="continueWatching"><div class="empty">Henüz izleme geçmişin yok.</div></div>
+  </div>
+</section>
+
+<section id="mylist" class="page">
+  <h1 class="page-title">Listem</h1>
+  <p class="page-sub">Kaydettiğin diziler ve izleme geçmişin tek yerde.</p>
+  <div class="tabs">
+    <button class="tab active" id="mySavedTab" onclick="setMyListTab('saved')">Yayınlananlar</button>
+    <button class="tab" id="myUpcomingTab" onclick="setMyListTab('upcoming')">Yakında</button>
+    <button class="tab" id="myHistoryTab" onclick="setMyListTab('history')">İzleme Geçmişi</button>
+  </div>
+  <input class="search" id="myListSearch" placeholder="Dizi ara…" oninput="renderMyList()">
+  <div id="myListContent"></div>
+</section>
+
+<section id="featured" class="page">
+  <h1 class="page-title">Öne Çıkanlar</h1>
+  <p class="page-sub">ZUVA'da yayında olan hikâyeler.</p>
+  <input class="search" id="featuredSearch" placeholder="Dizi ara…" oninput="renderFeatured()">
+  <div class="drama-grid" id="featuredGrid"><div class="empty">Diziler yükleniyor…</div></div>
+</section>
+
+<section id="rewards" class="page">
+  <h1 class="page-title">Ödül Merkezi</h1>
+  <p class="page-sub">ZUVA'ya her gün uğra, ödül takvimini takip et.</p>
+  <div class="wallet"><div><small>ZUVA CÜZDANIM · ÖNİZLEME</small><strong id="coinBalance">0</strong><div style="font-size:10px;color:#e0cda9">Cihazdaki deneme jetonu</div></div><div style="font-size:34px">✧</div></div>
+  <p class="note">Bu bakiye şu an yalnızca bu cihazdaki önizleme kaydıdır; gerçek, satın alınabilir veya başka cihaza aktarılabilir bir jeton bakiyesi değildir. Sunucu tarafı cüzdan sistemi henüz kurulmadı.</p>
+  <div class="surface">
+    <div class="section-head"><h2 style="font:21px Georgia,serif;margin:0">7 Günlük Giriş Ödülü</h2><span style="font-size:10px;color:#d9c28e">Günlük</span></div>
+    <div class="reward-week" id="rewardWeek"></div>
+    <button class="gold-button" id="claimDailyButton" style="width:100%" onclick="claimDailyReward()">Bugünün Ödülünü Al</button>
+    <p class="note">Bir günü kaçırırsan geçmiş günlerin ödülünü sonradan alamazsın. Takvim yeni 7 günlük döneme geçtiğinde yeniden başlar.</p>
+  </div>
+  <div class="surface">
+    <div class="section-head"><h2 style="font:21px Georgia,serif;margin:0">Görevler</h2></div>
+    <div class="task-row"><div><b>🎬 20 reklam izle</b><small>20 gerçek reklam tamamlandığında 50 jeton kazan.</small></div><button disabled>Reklam sistemi bekleniyor</button></div>
+    <div class="task-row"><div><b>◎ Instagram'ı takip et</b><small>Takip doğrulaması henüz bağlı değil; bağlantıya tıklamak ödül kazandırmaz.</small></div><button onclick="openInstagram()">Instagram'a Git</button></div>
+    <p class="note">Görev ödülleri, doğrulama ve reklam altyapısı güvenli biçimde bağlandığında etkinleştirilecektir.</p>
+  </div>
+  <div class="surface" style="text-align:center">
+    <div style="font-size:30px;margin-bottom:8px">♛</div>
+    <h2 style="font:24px Georgia,serif;margin:0 0 7px">ZUVA VIP</h2>
+    <p class="page-sub" style="margin:0 0 14px">Daha fazla hikâye, daha ayrıcalıklı bir izleme deneyimi.</p>
+    <button class="primary" style="width:100%" onclick="showVipInfo()">VIP'ye Yükselt</button>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <h1 class="page-title">Profilim</h1>
+  <p class="page-sub">ZUVA deneyimini kişiselleştir.</p>
+  <div id="profileLoggedOut" class="form-card">
+    <h3>ZUVA'ya Hoş Geldin</h3>
+    <p class="page-sub">Listeni ve hesabını kullanmak için giriş yap veya ücretsiz hesap oluştur.</p>
+    <label for="viewerEmail">E-posta</label><input id="viewerEmail" type="email" autocomplete="email" placeholder="E-posta adresin">
+    <label for="viewerPassword">Şifre</label><input id="viewerPassword" type="password" autocomplete="current-password" placeholder="En az 6 karakter">
+    <button class="primary" onclick="viewerSignup()">Hesap Oluştur</button>
+    <button class="secondary" onclick="viewerLogin()" style="width:100%;margin-top:8px">Giriş Yap</button>
+    <p id="viewerAuthMessage" class="note" aria-live="polite"></p>
+  </div>
+  <div id="profileLoggedIn" style="display:none">
+    <div class="profile-card">
+      <div class="profile-photo" id="profilePhoto">Z</div>
+      <div style="min-width:0"><h3 id="profileName">ZUVA İzleyicisi</h3><p id="profileEmail"></p><p id="profileAge"></p></div>
+    </div>
+    <div class="actions" style="margin-bottom:15px">
+      <button class="secondary" onclick="toggleProfileEditor()">⚙ Profili Düzenle</button>
+      <button class="secondary" onclick="viewerLogout()">Oturumu Kapat</button>
+    </div>
+    <div class="form-card" id="profileEditor" style="display:none">
+      <h3>Profil Bilgileri</h3>
+      <label for="profileNameInput">Görünen ad</label><input id="profileNameInput" maxlength="40" placeholder="Adın">
+      <label for="profileAgeInput">Yaş</label><input id="profileAgeInput" type="number" min="13" max="120" placeholder="Yaşın">
+      <label for="profilePhotoInput">Profil fotoğrafı</label><input id="profilePhotoInput" type="file" accept="image/*">
+      <button class="primary" onclick="saveProfile()">Değişiklikleri Kaydet</button>
+      <p class="note">Profil bilgilerin Supabase hesabının kullanıcı bilgilerine kaydedilir.</p>
+    </div>
+  </div>
+  <div class="wallet" onclick="showPage('rewards')" role="button" style="cursor:pointer"><div><small>HESABIN · ÖNİZLEME</small><strong id="profileCoins">0</strong><div style="font-size:10px;color:#e0cda9">Cüzdanım · Deneme jetonu</div></div><div style="font-size:28px">✧</div></div>
+  <div class="surface"><h3 style="font:20px Georgia,serif;margin:0 0 8px">ZUVA VIP</h3><p class="page-sub" style="margin:0 0 12px">Ayrıcalıklı izleme deneyimini keşfet.</p><button class="primary" style="width:100%" onclick="showVipInfo()">VIP'ye Yükselt</button></div>
+  <button class="secondary" id="adminOpenButton" onclick="showPage('admin')" style="width:100%;margin-top:12px">⚙ Yönetici Paneli</button>
+</section>
+
+<section id="drama" class="page">
+  <button class="secondary" onclick="goBackFromDrama()" style="margin-bottom:14px">← Geri</button>
+  <div class="detail-art" id="detailArt"><h1 id="detailTitle">ZUVA</h1></div>
+  <p class="page-sub" id="detailDesc" style="margin:12px 0 5px"></p>
+  <div class="detail-meta" id="detailMeta"></div>
+  <div class="actions" style="margin:12px 0 20px">
+    <button class="primary" id="detailListButton" onclick="toggleSavedActiveDrama()">＋ Listeme Ekle</button>
+  </div>
+  <div id="inlinePlayer" class="inline-player" style="display:none">
+    <div class="inline-player-head"><strong id="inlinePlayerTitle">ZUVA • Oynatılıyor</strong><button type="button" onclick="closeInlinePlayer()" aria-label="Videoyu kapat">×</button></div>
+    <video id="inlineVideo" controls playsinline preload="metadata"></video>
+  </div>
+  <h2 style="font:23px Georgia,serif">Bölümler</h2>
+  <div id="episodes"><div class="empty">Bölümler yükleniyor…</div></div>
+  <p class="note">Ücretsiz bölümler ve kilitli içerik erişimi, bölümün Supabase kaydındaki erişim ayarlarına göre belirlenir.</p>
+</section>
+
+<section id="admin" class="page">
+  <button class="secondary" onclick="showPage('profile')" style="margin-bottom:12px">← Profile dön</button>
+  <h1 class="page-title">Yönetici Paneli</h1>
+  <div id="zuvaAdminLogin" class="admin-login">
+    <h3 style="margin:0 0 10px">ZUVA Yönetici Girişi</h3>
+    <label for="adminEmail">E-posta</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Yönetici e-postası">
+    <label for="adminPassword">Şifre</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Şifren">
+    <button class="primary" id="adminLoginButton" style="width:100%;margin-top:14px" onclick="adminLogin()">Giriş Yap</button>
+    <p id="adminMessage" class="note" aria-live="polite"></p>
+  </div>
+  <div id="adminTools" style="display:none">
+    <div class="admin-notice">Yönetici işlemleri Supabase veritabanına kaydedilir. Yayınlanmamış diziler ve bölümler izleyicilere gösterilmez.</div>
+    <div class="admin-box">
+      <h3 style="margin:0">Yeni dizi ekle</h3>
+      <label for="newTitle">Dizi adı</label><input id="newTitle" maxlength="100" placeholder="Örn. ZUVA Test">
+      <label for="newDesc">Kısa açıklama</label><textarea id="newDesc" placeholder="Dizinin kısa konusu…"></textarea>
+      <label for="newCategory">Kategori</label>
+      <select id="newCategory"><option value="Dram">Dram</option><option value="Romantik">Romantik</option><option value="Gerilim">Gerilim</option><option value="İntikam">İntikam</option><option value="Aşk">Aşk</option></select>
+      <button class="primary" onclick="addDrama()" style="width:100%">＋ Diziyi Kaydet</button>
+    </div>
+    <div class="section-head"><h2 style="font:21px Georgia,serif">Dizilerin</h2><button onclick="loadZuvaAdminData()">Yenile</button></div>
+    <div id="adminList"><div class="empty">Yükleniyor…</div></div>
+    <div id="episodeManager"></div>
+    <button class="secondary" onclick="backupZuvaData()" style="width:100%;margin-top:15px">⬇ ZUVA Verilerini Yedekle</button>
+    <button class="secondary" onclick="adminLogout()" style="width:100%;margin-top:9px">Yönetici Oturumunu Kapat</button>
+  </div>
+</section>
+</main>
+
+<nav aria-label="Ana gezinme">
+  <button class="active" data-page="home" onclick="showPage('home',this)"><i>⌂</i><span>Ana Sayfa</span></button>
+  <button data-page="mylist" onclick="showPage('mylist',this)"><i>♡</i><span>Listem</span></button>
+  <button data-page="featured" onclick="showPage('featured',this)"><i>✦</i><span>Öne Çıkanlar</span></button>
+  <button data-page="rewards" onclick="showPage('rewards',this)"><i>♛</i><span>Ödül</span></button>
+  <button data-page="profile" onclick="showPage('profile',this)"><i>◉</i><span>Profil</span></button>
+</nav>
+
+<div id="paywall" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+  <div class="paywall-top"><button class="paywall-back" onclick="closePaywall()" aria-label="Kapat">×</button><div class="paywall-brand">ZUVA</div></div>
+  <div class="paywall-content">
+    <div class="paywall-kicker">ZUVA ÖZEL ERİŞİM</div>
+    <h2 id="paywallTitle">Bu bölümün kilidini aç</h2>
+    <p class="paywall-sub">İzlemeye devam etmek için erişim seçeneklerini incele.</p>
+    <div class="paywall-choice"><h3>🎬 Reklam izleyerek aç</h3><p>Gerçek ödüllü reklam bağlantısı henüz tamamlanmadı. Reklam izlenmiş gibi ödül veya bölüm erişimi verilmeyecek.</p><button class="paywall-action" disabled>Reklam sistemi bağlanıyor</button></div>
+    <div class="paywall-choice"><h3>⭐ Jeton veya VIP</h3><p>Jeton ve VIP satın alma altyapısı henüz etkin değil. Bu ekranda ödeme alınmaz.</p><button class="paywall-action" onclick="showVipInfo()">VIP hakkında bilgi</button></div>
+    <p class="note">Gerçek reklam ve satın alma işlemleri, ilgili yerel uygulama altyapısı ve sunucu doğrulaması tamamlandıktan sonra açılacaktır.</p>
+  </div>
+</div>
+
+<div id="verticalPlayer" aria-label="ZUVA dikey bölüm oynatıcısı">
+  <video id="verticalVideo" playsinline controls preload="metadata"></video>
+  <div class="vp-top"><button type="button" onclick="closeVerticalPlayer()">× Kapat</button><div class="vp-brand">ZUVA</div></div>
+  <div class="vp-bottom"><h2 id="vpDramaTitle">ZUVA</h2><p id="vpEpisodeTitle">1. Bölüm</p><p class="vp-hint">Sonraki bölüm için yukarı kaydır</p></div>
+  <div class="vp-side"><button type="button" onclick="stepVerticalEpisode(-1)" aria-label="Önceki bölüm">↑</button><span class="vp-counter" id="vpCounter">1 / 1</span><button type="button" onclick="stepVerticalEpisode(1)" aria-label="Sonraki bölüm">↓</button></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+
+const ZUVA_SUPABASE_URL = 'https://nqeuhaenwdvibehfkebi.supabase.co';
+const ZUVA_SUPABASE_KEY = 'sb_publishable_MxYwUciYaC0PWS_bvaTtKw_evpss_-G';
+const zuvaDB = window.supabase.createClient(ZUVA_SUPABASE_URL, ZUVA_SUPABASE_KEY);
+const viewerDB = window.supabase.createClient(ZUVA_SUPABASE_URL, ZUVA_SUPABASE_KEY, {auth:{storageKey:'zuva-viewer-auth'}});
+let customDramas = [];
+let activeCustomDrama = null;
+let activeDramaIndex = -1;
+let verticalDrama = null;
+let verticalIndex = 0;
+let pendingUnlock = null;
+let currentListTab = 'saved';
+let selectedCategory = 'Tümü';
+let adminVerified = false;
+let viewerSession = null;
+let viewerProfilePhoto = '';
+let lastPage = 'home';
+let toastTimer = null;
+
+const $ = id => document.getElementById(id);
+const safeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const storageGet = (key, fallback) => { try { const value=localStorage.getItem(key); return value===null?fallback:JSON.parse(value); } catch (_) { return fallback; } };
+const storageSet = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
+const userKey = () => viewerSession?.user?.id || 'guest';
+const userStorageKey = key => 'zuva_' + key + '_' + userKey();
+function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800);}
+function showPage(id,btn){
+  const target=$(id); if(!target)return;
+  if(id!=='admin' && id!=='drama') lastPage=id;
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  if(btn)btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='mylist')renderMyList();
+  if(id==='featured')renderFeatured();
+  if(id==='rewards')renderRewards();
+  if(id==='profile')renderProfile();
+  if(id==='admin' && adminVerified)renderAdmin();
+}
+function goBackFromDrama(){showPage(lastPage==='drama'?'home':lastPage);}
+function filterCategory(category,button){
+  selectedCategory=category;
+  document.querySelectorAll('#homeCategories .chip').forEach(b=>b.classList.toggle('selected',b===button));
+  renderHomeCards();
+}
+function categoryMatches(drama,query){return query==='Tümü'||String(drama.category||'').toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'));}
+function dramaColor(index){const palettes=[['#a65b84','#26152f'],['#b27c4b','#2c1a2e'],['#496c88','#1d1730'],['#76518c','#171426'],['#7e5c40','#21172b']];const p=palettes[index%palettes.length];return `linear-gradient(145deg,${p[0]},${p[1]})`;}
+function dramaCardHTML(drama,index){
+  const title=safeText(drama.title||'ZUVA Yapımı');
+  const count=(drama.episodes||[]).filter(e=>e.published!==false).length;
+  const cat=safeText(drama.category||'Dram');
+  return `<article class="card" role="button" tabindex="0" onclick="openCustomDramaById('${safeText(drama.id)}')" onkeydown="if(event.key==='Enter')openCustomDramaById('${safeText(drama.id)}')"><div class="poster" style="--art:${dramaColor(index)}"><strong>${title}</strong></div><small class="card-meta"><b>${cat}</b> • ${count} bölüm</small></article>`;
+}
+function renderHomeCards(){
+  const box=$('homeDramaCards');if(!box)return;
+  const items=customDramas.filter(d=>d.published!==false&&categoryMatches(d,selectedCategory));
+  box.innerHTML=items.length?items.map((d,i)=>dramaCardHTML(d,i)).join(''):'<div class="empty">Bu kategoride henüz yayınlanan dizi yok.</div>';
+}
+function renderFeatured(){
+  const box=$('featuredGrid');if(!box)return;
+  const q=($('featuredSearch')?.value||'').trim().toLocaleLowerCase('tr');
+  const items=customDramas.filter(d=>d.published!==false&&String(d.title||'').toLocaleLowerCase('tr').includes(q));
+  box.innerHTML=items.length?items.map((d,i)=>dramaCardHTML(d,i)).join(''):'<div class="empty">Aramana uygun yayınlanmış dizi bulunamadı.</div>';
+}
+function openFirstDrama(){const d=customDramas.find(x=>x.published!==false);if(d)openCustomDramaById(d.id);else showPage('featured');}
+function openCustomDramaById(id){
+  const index=customDramas.findIndex(d=>String(d.id)===String(id));if(index<0)return;
+  activeDramaIndex=index;activeCustomDrama=customDramas[index];
+  lastPage=document.querySelector('.page.active')?.id||'home';
+  $('detailTitle').textContent=activeCustomDrama.title||'ZUVA';
+  $('detailDesc').textContent=activeCustomDrama.desc||'Bu dizi için henüz açıklama eklenmedi.';
+  $('detailMeta').textContent=(activeCustomDrama.category||'Dram')+' • '+(activeCustomDrama.episodes||[]).length+' bölüm';
+  $('detailArt').style.background=`${dramaColor(index)},linear-gradient(0deg,#08060d,transparent 78%)`;
+  renderEpisodes();
+  updateDetailSaveButton();
+  showPage('drama');
+}
+function openCustomDrama(i){if(customDramas[i])openCustomDramaById(customDramas[i].id);}
+function isSaved(id){return storageGet(userStorageKey('saved'),[]).includes(String(id));}
+function toggleSaved(id){
+  const saved=storageGet(userStorageKey('saved'),[]).map(String),key=String(id);
+  const next=saved.includes(key)?saved.filter(x=>x!==key):[...saved,key];
+  storageSet(userStorageKey('saved'),next);
+  renderMyList();updateDetailSaveButton();toast(next.includes(key)?'Listene eklendi.':'Listenden çıkarıldı.');
+}
+function toggleSavedActiveDrama(){if(activeCustomDrama)toggleSaved(activeCustomDrama.id);}
+function updateDetailSaveButton(){const b=$('detailListButton');if(!b||!activeCustomDrama)return;b.textContent=isSaved(activeCustomDrama.id)?'✓ Listemde':'＋ Listeme Ekle';}
+function setMyListTab(tab){
+  currentListTab=tab;
+  $('mySavedTab').classList.toggle('active',tab==='saved');
+  $('myUpcomingTab').classList.toggle('active',tab==='upcoming');
+  $('myHistoryTab').classList.toggle('active',tab==='history');
+  renderMyList();
+}
+function renderMyList(){
+  const box=$('myListContent');if(!box)return;
+  const q=($('myListSearch')?.value||'').trim().toLocaleLowerCase('tr');
+  let items=[];
+  if(currentListTab==='history'){
+    const history=storageGet(userStorageKey('history'),[]);
+    items=history.map(h=>({drama:customDramas.find(d=>String(d.id)===String(h.id)),history:h})).filter(x=>x.drama);
+  }else if(currentListTab==='upcoming'){
+    items=customDramas.filter(d=>d.published===false);
+  }else{
+    const ids=storageGet(userStorageKey('saved'),[]).map(String);
+    items=ids.map(id=>customDramas.find(d=>String(d.id)===id)).filter(Boolean).filter(d=>d.published!==false);
+  }
+  items=items.filter(x=>{const d=x.drama||x;return String(d.title||'').toLocaleLowerCase('tr').includes(q);});
+  box.innerHTML=items.length?items.map((x,i)=>{
+    const d=x.drama||x;
+    const extra=x.history?`<p>Son izlenen: ${safeText(x.history.episodeTitle||'Bölüm')} · ${safeText(x.history.date||'')}</p>`:'';
+    return `<div class="wide" onclick="openCustomDramaById('${safeText(d.id)}')"><div class="thumb" style="--art:${dramaColor(i)}">✦</div><div><b>${safeText(d.title)}</b><p>${safeText(d.category||'Dram')} • ${(d.episodes||[]).length} bölüm</p>${extra}</div><span class="arrow">›</span></div>`;
+  }).join(''):'<div class="empty">Burada henüz gösterilecek dizi yok.</div>';
+}
+function addHistory(drama,episode){
+  if(!drama)return;
+  const history=storageGet(userStorageKey('history'),[]).filter(h=>String(h.id)!==String(drama.id));
+  history.unshift({id:String(drama.id),episodeTitle:episode?.title||'Bölüm',date:new Date().toLocaleDateString('tr-TR'),time:Date.now()});
+  storageSet(userStorageKey('history'),history.slice(0,50));
+  renderContinueWatching();
+}
+function renderContinueWatching(){
+  const box=$('continueWatching');if(!box)return;
+  const h=storageGet(userStorageKey('history'),[])[0],d=h&&customDramas.find(x=>String(x.id)===String(h.id));
+  box.innerHTML=d?`<div class="wide" onclick="openCustomDramaById('${safeText(d.id)}')"><div class="thumb">▶</div><div><b>${safeText(d.title)}</b><p>${safeText(h.episodeTitle||'Son izlenen bölüm')} · Devam et</p></div><span class="arrow">›</span></div>`:'<div class="empty">Henüz izleme geçmişin yok. İlk dizini keşfet!</div>';
+}
+function renderRewards(){
+  const days=[20,50,50,20,50,20,100],state=getRewardState(),today=state.day;
+  const week=$('rewardWeek');if(!week)return;
+  week.innerHTML=days.map((coins,i)=>{
+    const claimed=state.claimed.includes(i+1),isToday=today===i+1;
+    return `<div class="reward-day ${claimed?'claimed':''} ${isToday?'today':''}"><b>GÜN ${i+1}</b><strong>+${coins}</strong><small>${claimed?'Alındı':isToday?'Bugün':'Giriş yap'}</small></div>`;
+  }).join('');
+  const button=$('claimDailyButton');const claimed=state.claimed.includes(today);
+  button.disabled=claimed||today===0;
+  button.textContent=today===0?'Günlük takvim hazırlanıyor':claimed?'Bugünün ödülü alındı':`Bugünün ödülünü al · +${days[today-1]} jeton`;
+  updateCoinDisplay();
+}
+function getRewardState(){
+  const key=userStorageKey('dailyRewards'),raw=storageGet(key,null);
+  const today=new Date();today.setHours(0,0,0,0);
+  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  if(!raw||!raw.cycleStart){
+    const fresh={cycleStart:iso(today),claimed:[]};storageSet(key,fresh);return {...fresh,day:1};
+  }
+  const start=new Date(raw.cycleStart+'T00:00:00');
+  const elapsed=Math.floor((today-start)/86400000);
+  if(!Number.isFinite(elapsed)||elapsed<0||elapsed>=7){
+    const fresh={cycleStart:iso(today),claimed:[]};storageSet(key,fresh);return {...fresh,day:1};
+  }
+  return {...raw,day:elapsed+1,claimed:Array.isArray(raw.claimed)?raw.claimed:[]};
+}
+function claimDailyReward(){
+  const state=getRewardState(),days=[20,50,50,20,50,20,100];
+  if(!state.day||state.claimed.includes(state.day))return;
+  const savedState={cycleStart:state.cycleStart,claimed:[...state.claimed,state.day]};
+  storageSet(userStorageKey('dailyRewards'),savedState);
+  const balance=Number(storageGet(userStorageKey('coins'),0))||0;
+  storageSet(userStorageKey('coins'),balance+days[state.day-1]);
+  renderRewards();toast(`+${days[state.day-1]} jeton kazandın!`);
+}
+function updateCoinDisplay(){
+  const balance=Number(storageGet(userStorageKey('coins'),0))||0;
+  if($('coinBalance'))$('coinBalance').textContent=balance;
+  if($('profileCoins'))$('profileCoins').textContent=balance;
+}
+function openInstagram(){window.open('https://www.instagram.com/','_blank','noopener,noreferrer');}
+function showVipInfo(){toast('VIP satın alma sistemi henüz etkinleştirilmedi.');}
+function showPaywall(episode){
+  pendingUnlock=episode;
+  $('paywall').classList.add('open');document.body.style.overflow='hidden';
+}
+function closePaywall(){ $('paywall').classList.remove('open');document.body.style.overflow=verticalIsOpen()?'hidden':'';pendingUnlock=null; }
+function verticalIsOpen(){return $('verticalPlayer').classList.contains('open');}
+function episodeIsFree(ep,index){return ep?.is_free===true||(!ep?.id&&index<3);}
+function renderEpisodes(){
+  const box=$('episodes');if(!box||!activeCustomDrama)return;
+  const eps=Array.isArray(activeCustomDrama.episodes)?activeCustomDrama.episodes:[];
+  if(!eps.length){box.innerHTML='<div class="empty">Bu diziye henüz bölüm eklenmemiş.</div>';return;}
+  box.innerHTML='';
+  eps.filter(e=>e.published!==false).forEach((ep,idx)=>{
+    const free=episodeIsFree(ep,idx),row=document.createElement('div');row.className='episode';
+    row.innerHTML=`<div class="ep-img">${free?'▶':'🔒'}</div><div class="episode-copy"><b>${safeText(ep.title||((idx+1)+'. Bölüm'))}</b><small>${free?'Ücretsiz':'Kilitli bölüm'}</small></div><button>${free?'İzle':'Kilidi Aç'}</button>`;
+    row.querySelector('button').onclick=()=>{if(!free){showPaywall(ep);return;}startVerticalPlayer(idx);};
+    box.appendChild(row);
+  });
+}
+async function playEpisode(drama,episode,index){
+  if(!episode)return;
+  addHistory(drama,episode);
+  const inline=$('inlinePlayer'),video=$('inlineVideo');
+  inline.style.display='block';$('inlinePlayerTitle').textContent=drama.title+' • '+(episode.title||'Bölüm');
+  video.pause();video.removeAttribute('src');video.load();
+  if(!episode.id){
+    if(episode.videoUrl){video.src=episode.videoUrl;video.load();video.play().catch(()=>{});inline.scrollIntoView({behavior:'smooth',block:'center'});}
+    else toast('Bu bölüm için video eklenmemiş.');
+    return;
+  }
+  const {data,error}=await zuvaDB.functions.invoke('zuva-video-access',{body:{episode_id:episode.id}});
+  if(error||!data?.video_url){console.error('ZUVA video access:',error||data);toast('Video bağlantısı alınamadı. Erişim ayarlarını kontrol et.');return;}
+  video.src=data.video_url;video.load();inline.scrollIntoView({behavior:'smooth',block:'center'});video.play().catch(()=>{});
+}
+function closeInlinePlayer(){const v=$('inlineVideo');v.pause();v.removeAttribute('src');v.load();$('inlinePlayer').style.display='none';}
+function startVerticalPlayer(index){
+  if(!activeCustomDrama)return;
+  const eps=(activeCustomDrama.episodes||[]).filter(e=>e.published!==false);
+  const chosen=eps[index];if(!chosen)return;
+  verticalDrama=activeCustomDrama;verticalIndex=index;
+  $('verticalPlayer').classList.add('open');document.body.style.overflow='hidden';
+  loadVerticalEpisode();
+}
+async function loadVerticalEpisode(){
+  if(!verticalDrama)return;
+  const eps=(verticalDrama.episodes||[]).filter(e=>e.published!==false),ep=eps[verticalIndex];if(!ep)return;
+  const v=$('verticalVideo');v.pause();v.removeAttribute('src');v.load();
+  $('vpDramaTitle').textContent=verticalDrama.title;$('vpEpisodeTitle').textContent=ep.title||((verticalIndex+1)+'. Bölüm');$('vpCounter').textContent=(verticalIndex+1)+' / '+eps.length;
+  if(!ep.id){if(ep.videoUrl){v.src=ep.videoUrl;v.load();v.play().catch(()=>{});}return;}
+  const {data,error}=await zuvaDB.functions.invoke('zuva-video-access',{body:{episode_id:ep.id}});
+  if(error||!data?.video_url){toast('Video bağlantısı alınamadı.');return;}
+  v.src=data.video_url;v.load();v.play().catch(()=>{});
+  addHistory(verticalDrama,ep);
+}
+function stepVerticalEpisode(direction){
+  if(!verticalDrama)return;
+  const eps=(verticalDrama.episodes||[]).filter(e=>e.published!==false),next=verticalIndex+direction;
+  if(next<0||next>=eps.length){if(direction>0)toast('Şimdilik son bölümdesin.');return;}
+  const ep=eps[next];if(!episodeIsFree(ep,next)){showPaywall(ep);return;}
+  verticalIndex=next;loadVerticalEpisode();
+}
+function closeVerticalPlayer(){const v=$('verticalVideo');v.pause();v.removeAttribute('src');v.load();$('verticalPlayer').classList.remove('open');document.body.style.overflow='';}
+let touchStartY=0;
+$('verticalPlayer').addEventListener('touchstart',e=>{touchStartY=e.changedTouches[0].clientY},{passive:true});
+$('verticalPlayer').addEventListener('touchend',e=>{const delta=touchStartY-e.changedTouches[0].clientY;if(Math.abs(delta)>65)stepVerticalEpisode(delta>0?1:-1);},{passive:true});
+
+function renderProfile(){
+  const logged=!!viewerSession;
+  $('profileLoggedOut').style.display=logged?'none':'block';
+  $('profileLoggedIn').style.display=logged?'block':'none';
+  if(logged){
+    const meta=viewerSession.user.user_metadata||{},name=meta.display_name||'ZUVA İzleyicisi',photo=meta.avatar_data||'';
+    $('profileName').textContent=name;$('profileEmail').textContent=viewerSession.user.email||'';
+    $('profileAge').textContent=meta.age?`${meta.age} yaş`:'';
+    $('profileNameInput').value=meta.display_name||'';$('profileAgeInput').value=meta.age||'';
+    $('profilePhoto').innerHTML=photo?`<img src="${photo}" alt="Profil fotoğrafı">`:'Z';
+    $('headerAvatar').innerHTML=photo?`<img src="${photo}" alt="">`:'Z';
+  }else{$('headerAvatar').textContent='Z';}
+  updateCoinDisplay();
+}
+function toggleProfileEditor(){const box=$('profileEditor');box.style.display=box.style.display==='none'?'block':'none';}
+async function viewerSignup(){
+  const email=$('viewerEmail').value.trim(),password=$('viewerPassword').value;
+  if(!email||password.length<6){$('viewerAuthMessage').textContent='Geçerli e-posta ve en az 6 karakterli şifre gir.';return;}
+  const {data,error}=await viewerDB.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
+  if(error){$('viewerAuthMessage').textContent='Kayıt hatası: '+error.message;return;}
+  if(data.session){viewerSession=data.session;renderProfile();toast('Hesabın oluşturuldu.');}
+  else $('viewerAuthMessage').textContent='Kayıt başarılı. E-posta doğrulama bağlantısını kontrol et.';
+}
+async function viewerLogin(){
+  const email=$('viewerEmail').value.trim(),password=$('viewerPassword').value;
+  if(!email||!password){$('viewerAuthMessage').textContent='E-posta ve şifreni gir.';return;}
+  const {data,error}=await viewerDB.auth.signInWithPassword({email,password});
+  if(error){$('viewerAuthMessage').textContent='Giriş yapılamadı: '+error.message;return;}
+  viewerSession=data.session;renderProfile();renderMyList();renderContinueWatching();toast('Başarıyla giriş yaptın.');
+}
+async function viewerLogout(){
+  const {error}=await viewerDB.auth.signOut();
+  if(error){toast('Çıkış yapılamadı: '+error.message);return;}
+  viewerSession=null;renderProfile();renderMyList();renderContinueWatching();toast('Oturum kapatıldı.');
+}
+async function saveProfile(){
+  const name=$('profileNameInput').value.trim(),age=$('profileAgeInput').value.trim(),file=$('profilePhotoInput').files[0];
+  if(!name){toast('Görünen adını yaz.');return;}
+  if(age&&(Number(age)<13||Number(age)>120)){toast('Yaş bilgisini kontrol et.');return;}
+  let avatar=viewerSession.user.user_metadata?.avatar_data||'';
+  if(file){
+    if(!file.type.startsWith('image/')){toast('Bir görsel dosyası seç.');return;}
+    avatar=await compressImage(file);
+  }
+  const {data,error}=await viewerDB.auth.updateUser({data:{display_name:name,age:age?Number(age):null,avatar_data:avatar}});
+  if(error){toast('Profil kaydedilemedi: '+error.message);return;}
+  viewerSession={...viewerSession,user:data.user};renderProfile();$('profileEditor').style.display='none';toast('Profilin güncellendi.');
+}
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onerror=reject;
+    reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const canvas=document.createElement('canvas'),max=320,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.72));};img.src=reader.result;};
+    reader.readAsDataURL(file);
+  });
+}
+
+async function adminLogin(){
+  const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
+  $('adminMessage').textContent='Giriş kontrol ediliyor…';
+  const {data,error}=await zuvaDB.auth.signInWithPassword({email,password});
+  if(error||!data.user){$('adminMessage').textContent='Giriş başarısız. Bilgilerini kontrol et.';return;}
+  const ok=await verifyAdmin(data.user);
+  if(ok)toast('Yönetici girişi başarılı.');
+}
+async function verifyAdmin(user){
+  const {data,error}=await zuvaDB.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();
+  if(error||!data){adminVerified=false;await zuvaDB.auth.signOut();$('adminMessage').textContent='Bu hesap yönetici yetkisine sahip değil.';$('adminTools').style.display='none';$('zuvaAdminLogin').style.display='block';return false;}
+  adminVerified=true;$('adminTools').style.display='block';$('zuvaAdminLogin').style.display='none';await loadZuvaAdminData();return true;
+}
+async function adminLogout(){
+  const {error}=await zuvaDB.auth.signOut();if(error){toast('Çıkış yapılamadı: '+error.message);return;}
+  adminVerified=false;$('adminTools').style.display='none';$('zuvaAdminLogin').style.display='block';toast('Yönetici oturumu kapatıldı.');
+}
+async function loadZuvaAdminData(){
+  if(!adminVerified)return;
+  const {data:dramas,error}=await zuvaDB.from('dramas').select('*').order('created_at',{ascending:false});
+  if(error){$('adminMessage').textContent='Diziler yüklenemedi: '+error.message;return;}
+  const ids=(dramas||[]).map(d=>d.id);let episodes=[];
+  if(ids.length){
+    const result=await zuvaDB.from('episodes').select('*').in('drama_id',ids).order('episode_number');
+    if(result.error){$('adminMessage').textContent='Bölümler yüklenemedi: '+result.error.message;return;}
+    episodes=result.data||[];
+  }
+  customDramas=(dramas||[]).map(d=>({id:d.id,title:d.title,desc:d.description,category:d.category,published:d.published,episodes:episodes.filter(e=>e.drama_id===d.id).map(e=>({id:e.id,title:e.title,episode_number:e.episode_number,videoUrl:e.video_url,is_free:e.is_free,published:e.published}))}));
+  renderAdmin();refreshPublicViews();
+}
+async function loadZuvaPublicData(){
+  const {data:dramas,error}=await zuvaDB.from('dramas').select('*').eq('published',true).order('created_at',{ascending:false});
+  if(error){console.error('ZUVA dizileri yüklenemedi:',error);$('homeDramaCards').innerHTML='<div class="empty">Diziler şu anda yüklenemedi. Biraz sonra tekrar dene.</div>';return;}
+  const ids=(dramas||[]).map(d=>d.id);let episodes=[];
+  if(ids.length){
+    const result=await zuvaDB.from('episodes').select('*').in('drama_id',ids).eq('published',true).order('episode_number');
+    if(result.error){console.error('ZUVA bölümleri yüklenemedi:',result.error);return;}
+    episodes=result.data||[];
+  }
+  customDramas=(dramas||[]).map(d=>({id:d.id,title:d.title,desc:d.description,category:d.category,published:d.published,episodes:episodes.filter(e=>e.drama_id===d.id).map(e=>({id:e.id,title:e.title,episode_number:e.episode_number,videoUrl:e.video_url,is_free:e.is_free,published:e.published}))}));
+  refreshPublicViews();
+}
+function refreshPublicViews(){renderHomeCards();renderFeatured();renderMyList();renderContinueWatching();if(activeCustomDrama){const updated=customDramas.find(d=>String(d.id)===String(activeCustomDrama.id));if(updated){activeCustomDrama=updated;renderEpisodes();updateDetailSaveButton();}}}
+function renderAdmin(){
+  const box=$('adminList');if(!box)return;
+  box.innerHTML=customDramas.length?customDramas.map((d,i)=>`<div class="admin-item"><div><b>${safeText(d.title)}</b><div style="color:#b8aabe;font-size:10px;margin-top:4px">${safeText(d.category||'Dram')} · ${(d.episodes||[]).length} bölüm · ${d.published?'Yayında':'Taslak'}</div></div><div class="admin-actions"><button onclick="manageEpisodes(${i})">Bölümler</button><button onclick="toggleDramaPublished(${i})">${d.published?'Yayından kaldır':'Yayınla'}</button></div></div>`).join(''):'<div class="empty">Henüz dizi eklenmemiş.</div>';
+}
+async function addDrama(){
+  const title=$('newTitle').value.trim(),desc=$('newDesc').value.trim(),category=$('newCategory').value;
+  if(!title){toast('Lütfen dizi adı yaz.');return;}
+  if(!adminVerified){toast('Önce yönetici girişi yap.');return;}
+  const {error}=await zuvaDB.from('dramas').insert({title,description:desc,category,published:false});
+  if(error){toast('Dizi kaydedilemedi: '+error.message);return;}
+  $('newTitle').value='';$('newDesc').value='';await loadZuvaAdminData();toast('Dizi Supabase veritabanına kaydedildi. Taslak olarak eklendi.');
+}
+async function toggleDramaPublished(i){
+  const drama=customDramas[i];if(!drama?.id||!adminVerified)return;
+  const next=!drama.published;
+  const {error}=await zuvaDB.from('dramas').update({published:next}).eq('id',drama.id);
+  if(error){toast('Yayın durumu değiştirilemedi: '+error.message);return;}
+  await loadZuvaAdminData();toast(next?'Dizi yayınlandı.':'Dizi yayından kaldırıldı.');
+}
+function manageEpisodes(i){
+  const d=customDramas[i];if(!d)return;
+  $('episodeManager').innerHTML=`<div class="episode-admin"><h3 style="margin:0">Bölüm yönetimi: ${safeText(d.title)}</h3><label for="epTitle">Bölüm adı</label><input id="epTitle" type="text" placeholder="Örn. 1. Bölüm"><label for="epFile">Video dosyası (MP4)</label><input id="epFile" type="file" accept="video/mp4"><p class="page-sub">En fazla 50 MB MP4 video seçebilirsin.</p><button class="primary" onclick="saveEpisode(${i})" style="width:100%">＋ Videoyu yükle ve bölümü kaydet</button><div id="savedEpisodes"></div></div>`;
+  $('episodeManager').scrollIntoView({behavior:'smooth',block:'start'});renderEpisodeAdminList(i);
+}
+async function saveEpisode(i){
+  const drama=customDramas[i],title=$('epTitle')?.value.trim(),file=$('epFile')?.files[0];
+  if(!drama?.id){toast('Dizi bilgisi bulunamadı.');return;}
+  if(!title||!file){toast('Bölüm adı ve video dosyası gerekli.');return;}
+  if(file.type!=='video/mp4'){toast('Lütfen MP4 video seç.');return;}
+  if(file.size>50*1024*1024){toast('Video 50 MB sınırını aşamaz.');return;}
+  if(!adminVerified){toast('Yönetici girişi gerekli.');return;}
+  const episodeNumber=(drama.episodes||[]).length+1;
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const unique=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36);
+  const filePath=drama.id+'/'+unique+'-'+safeName;
+  const {error:uploadError}=await zuvaDB.storage.from('zuva-videos').upload(filePath,file,{contentType:'video/mp4',upsert:false});
+  if(uploadError){toast('Video yüklenemedi: '+uploadError.message);return;}
+  const {error}=await zuvaDB.from('episodes').insert({drama_id:drama.id,episode_number:episodeNumber,title,video_url:filePath,is_free:episodeNumber<=3,published:false});
+  if(error){await zuvaDB.storage.from('zuva-videos').remove([filePath]);toast('Bölüm kaydedilemedi: '+error.message);return;}
+  await loadZuvaAdminData();const index=customDramas.findIndex(d=>String(d.id)===String(drama.id));if(index>=0)manageEpisodes(index);toast('Video yüklendi ve bölüm taslak olarak kaydedildi.');
+}
+function renderEpisodeAdminList(i){
+  const d=customDramas[i],box=$('savedEpisodes');if(!d||!box)return;
+  box.innerHTML=(d.episodes||[]).map((e,j)=>`<div class="admin-item"><span>${safeText(e.title||('Bölüm '+(j+1)))} · ${e.published?'Yayında':'Taslak'} · ${e.is_free?'Ücretsiz':'Kilitli'}</span><div class="admin-actions"><button onclick="toggleEpisodePublished(${i},${j})">${e.published?'Yayından kaldır':'Yayınla'}</button><button onclick="deleteEpisode(${i},${j})">Sil</button></div></div>`).join('')||'<p class="page-sub">Henüz bölüm yok.</p>';
+}
+async function toggleEpisodePublished(i,j){
+  const drama=customDramas[i],ep=drama?.episodes?.[j];if(!ep?.id||!adminVerified)return;
+  const next=!ep.published,{error}=await zuvaDB.from('episodes').update({published:next}).eq('id',ep.id);
+  if(error){toast('İşlem başarısız: '+error.message);return;}
+  await loadZuvaAdminData();const index=customDramas.findIndex(d=>String(d.id)===String(drama.id));if(index>=0)manageEpisodes(index);toast(next?'Bölüm yayınlandı.':'Bölüm yayından kaldırıldı.');
+}
+async function deleteEpisode(i,j){
+  const drama=customDramas[i],ep=drama?.episodes?.[j];if(!drama||!ep?.id||!adminVerified)return;
+  if(!confirm('Bu bölümü ve video dosyasını kalıcı olarak silmek istiyor musun?'))return;
+  const filePath=ep.videoUrl;
+  if(typeof filePath!=='string'||!filePath.startsWith(drama.id+'/')||filePath.includes('://')){toast('Video dosya yolu geçersiz. Kayıt silinmedi.');return;}
+  const {error:storageError}=await zuvaDB.storage.from('zuva-videos').remove([filePath]);
+  if(storageError){toast('Video dosyası silinemedi: '+storageError.message);return;}
+  const {error}=await zuvaDB.from('episodes').delete().eq('id',ep.id);
+  if(error){toast('Video silindi ancak bölüm kaydı silinemedi: '+error.message);return;}
+  await loadZuvaAdminData();const index=customDramas.findIndex(d=>String(d.id)===String(drama.id));if(index>=0)manageEpisodes(index);toast('Bölüm ve video dosyası silindi.');
+}
+function backupZuvaData(){
+  const data={localSaved:storageGet(userStorageKey('saved'),[]),localHistory:storageGet(userStorageKey('history'),[]),rewardState:storageGet(userStorageKey('dailyRewards'),null),backupDate:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='zuva-yedek.json';a.click();URL.revokeObjectURL(url);
+}
+
+(async function init(){
+  renderRewards();renderContinueWatching();renderProfile();
+  const {data:viewer}=await viewerDB.auth.getSession();viewerSession=viewer.session;renderProfile();renderMyList();renderContinueWatching();renderRewards();
+  viewerDB.auth.onAuthStateChange((_event,session)=>{viewerSession=session;renderProfile();renderMyList();renderContinueWatching();renderRewards();});
+  const {data:admin}=await zuvaDB.auth.getSession();
+  if(admin.session){
+    const {data:record}=await zuvaDB.from('admins').select('user_id').eq('user_id',admin.session.user.id).maybeSingle();
+    if(record){adminVerified=true;$('adminTools').style.display='block';$('zuvaAdminLogin').style.display='none';await loadZuvaAdminData();}
+    else {await zuvaDB.auth.signOut();await loadZuvaPublicData();}
+  }else await loadZuvaPublicData();
+  if(!adminVerified)$('adminTools').style.display='none';
+})();
+</script>
+</body>
+</html>
