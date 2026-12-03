@@ -1,3 +1,4 @@
+
 name: Build ZUVA iOS
 
 on:
@@ -25,13 +26,18 @@ jobs:
       - name: Add iOS platform
         run: npx cap add ios
 
-      - name: Sync iOS project
+      - name: Sync iOS project and install CocoaPods
         run: npx cap sync ios
+
+      - name: Verify workspace
+        run: |
+          test -d ios/App/App.xcworkspace
 
       - name: Archive iOS project
         run: |
           cd ios/App
-          xcodebuild -workspace App.xcworkspace \ \
+          xcodebuild \
+            -workspace App.xcworkspace \
             -scheme App \
             -sdk iphoneos \
             -configuration Release \
