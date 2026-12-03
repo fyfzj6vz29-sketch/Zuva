@@ -1030,13 +1030,127 @@ function renderAdmin(){
   const box=$('adminList');if(!box)return;
   box.innerHTML=customDramas.length?customDramas.map((d,i)=>`<div class="admin-item"><div><b>${safeText(d.title)}</b><div style="color:#b8aabe;font-size:10px;margin-top:4px">${safeText(d.category||'Dram')} · ${(d.episodes||[]).length} bölüm · ${d.published?'Yayında':'Taslak'}</div></div><div class="admin-actions"><button onclick="manageEpisodes(${i})">Bölümler</button><button onclick="toggleDramaPublished(${i})">${d.published?'Yayından kaldır':'Yayınla'}</button></div></div>`).join(''):'<div class="empty">Henüz dizi eklenmemiş.</div>';
 }
+function previewNewCover(event){
+  const file=event.target.files?.[0],preview=$('newCoverPreview');
+  if(!file){
+    preview.removeAttribute('src');
+    preview.classList.remove('visible');
+    return;
+  }
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){
+    toast('JPG, PNG veya WEBP seç. En fazla 5 MB olabilir.');
+    event.target.value='';
+    preview.classList.remove('visible');
+    return;
+  }
+  preview.src=URL.createObjectURL(file);
+  preview.classList.add('visible');
+}
+
+async function uploadDramaCover(dramaId,file,oldUrl){
+  if(!adminVerified){
+    toast('Yönetici girişi gerekli.');
+    return false;
+  }
+  if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){
+    toast('JPG, PNG veya WEBP seç. En fazla 5 MB olabilir.');
+    return false;
+  }
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const unique=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36);
+  const path=String(dramaId)+'/cover-'+unique+'.'+ext;
+
+  const {error:uploadError}=await zuvaDB.storage.from('zuva-covers').upload(path,file,{contentType:file.type,upsert:false});
+  if(uploadError){
+    toast('Kapak yüklenemedi: '+uploadError.message);
+    return false;
+  }
+
+  const {data}=zuvaDB.storage.from('zuva-covers').getPublicUrl(path);
+  const {error:updateError}=await zuvaDB.from('dramas').update({cover_url:data.publicUrl}).eq('id',dramaId);
+
+  if(updateError){
+    await zuvaDB.storage.from('zuva-covers').remove([path]);
+    toast('Kapak kaydedilemedi: '+updateError.message);
+    return false;
+  }
+
+  if(oldUrl){
+    try{
+      const oldPath=new URL(oldUrl).pathname.split('/zuva-covers/')[1];
+      if(oldPath)await zuvaDB.storage.from('zuva-covers').remove([decodeURIComponent(oldPath)]);
+    }catch(_){}
+  }
+  return true;
+}
+
+async function changeDramaCover(i){
+  const drama=customDramas[i];
+  if(!drama?.id||!adminVerified)return;
+
+  const picker=document.createElement('input');
+  picker.type='file';
+  picker.accept='image/jpeg,image/png,image/webp';
+
+  picker.onchange=async()=>{
+    const file=picker.files?.[0];
+    if(!file)return;
+    const ok=await uploadDramaCover(drama.id,file,drama.coverUrl);
+    if(ok){
+      await loadZuvaAdminData();
+      toast('Dizi kapağı güncellendi.');
+    }
+  };
+  picker.click();
+}
 async function addDrama(){
-  const title=$('newTitle').value.trim(),desc=$('newDesc').value.trim(),category=$('newCategory').value;
-  if(!title){toast('Lütfen dizi adı yaz.');return;}
-  if(!adminVerified){toast('Önce yönetici girişi yap.');return;}
-  const {error}=await zuvaDB.from('dramas').insert({title,description:desc,category,published:false});
-  if(error){toast('Dizi kaydedilemedi: '+error.message);return;}
-  $('newTitle').value='';$('newDesc').value='';await loadZuvaAdminData();toast('Dizi Supabase veritabanına kaydedildi. Taslak olarak eklendi.');
+  const title=$('newTitle').value.trim();
+  const desc=$('newDesc').value.trim();
+  const category=$('newCategory').value;
+  const file=$('newCover')?.files?.[0];
+
+  if(!title){
+    toast('Lütfen dizi adı yaz.');
+    return;
+  }
+
+  if(!adminVerified){
+    toast('Önce yönetici girişi yap.');
+    return;
+  }
+
+  const {data:created,error}=await zuvaDB
+    .from('dramas')
+    .insert({
+      title,
+      description:desc,
+      category,
+      published:false
+    })
+    .select('id')
+    .single();
+
+  if(error){
+    toast('Dizi kaydedilemedi: '+error.message);
+    return;
+  }
+
+  if(file){
+    const ok=await uploadDramaCover(created.id,file,null);
+    if(!ok){
+      await loadZuvaAdminData();
+      return;
+    }
+  }
+
+  $('newTitle').value='';
+  $('newDesc').value='';
+  $('newCover').value='';
+  $('newCoverPreview').removeAttribute('src');
+  $('newCoverPreview').classList.remove('visible');
+
+  await loadZuvaAdminData();
+  toast('Dizi ve kapak bilgileri kaydedildi. Taslak olarak eklendi.');
 }
 async function toggleDramaPublished(i){
   const drama=customDramas[i];if(!drama?.id||!adminVerified)return;
