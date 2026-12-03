@@ -59,6 +59,25 @@ button:active{transform:scale(.97)}
 .poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050408f2,transparent 68%),linear-gradient(130deg,transparent 34%,#ffffff17 50%,transparent 64%)}
 .poster:after{content:"";position:absolute;width:120px;height:150px;right:-25px;top:-20px;border-radius:50%;background:#ffffff24;filter:blur(22px)}
 .poster strong{position:relative;z-index:1;font:22px/.98 Georgia,serif;text-shadow:0 2px 10px #000}
+.poster.has-cover{
+  background-size:cover!important;
+  background-position:center!important;
+}
+.poster.has-cover:before{
+  background:linear-gradient(0deg,#050408f2,transparent 72%);
+}
+.cover-preview{
+  display:none;
+  width:100%;
+  max-height:210px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-top:10px;
+  border:1px solid #e6c27a55;
+}
+.cover-preview.visible{
+  display:block;
+}
 .card-meta{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin:8px 2px 0}
 .card-meta b{color:#e9d5a9;font-weight:700}
 .wide{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(130deg,#1a1223,#100c17);padding:10px;border:1px solid var(--line);border-radius:15px;margin:9px 0;cursor:pointer}
