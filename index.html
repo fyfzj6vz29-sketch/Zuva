@@ -811,7 +811,8 @@ function renderMyList(){
   box.innerHTML=items.length?items.map((x,i)=>{
     const d=x.drama||x;
     const extra=x.history?`<p>Son izlenen: ${safeText(x.history.episodeTitle||'Bölüm')} · ${safeText(x.history.date||'')}</p>`:'';
-    return `<div class="wide" onclick="openCustomDramaById('${safeText(d.id)}')"><div class="thumb" style="--art:${dramaColor(i)}">✦</div><div><b>${safeText(d.title)}</b><p>${safeText(d.category||'Dram')} • ${(d.episodes||[]).length} bölüm</p>${extra}</div><span class="arrow">›</span></div>`;
+    const coverImage=d.coverUrl?`<img src="${safeText(d.coverUrl)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:11px">`:'✦';
+    return `<div class="wide" onclick="openCustomDramaById('${safeText(d.id)}')"><div class="thumb" style="position:relative;overflow:hidden;--art:${dramaColor(i)}">${coverImage}</div><div><b>${safeText(d.title)}</b><p>${safeText(d.category||'Dram')} • ${(d.episodes||[]).length} bölüm</p>${extra}</div><span class="arrow">›</span></div>`;
   }).join(''):'<div class="empty">Burada henüz gösterilecek dizi yok.</div>';
 }
 function addHistory(drama,episode){
