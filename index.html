@@ -97,6 +97,16 @@ h1,h2,h3,p{overflow-wrap:anywhere}
 .thumb{height:78px;border-radius:11px;background:var(--art,linear-gradient(135deg,#74365f,#21162f));display:grid;place-items:center;font:26px Georgia,serif;color:#fff}
 .wide b{font-size:13px}.wide p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.4}.arrow{color:var(--gold);font-size:23px;padding:0 4px}
 .empty{padding:26px 18px;text-align:center;background:#ffffff08;border:1px dashed #e6c27a3d;border-radius:16px;color:var(--muted);font-size:12px;line-height:1.6}
+.section-head button{
+  border:1px solid #594366;
+  border-radius:5px;
+  background:#17111f;
+  color:#e7c37b;
+  padding:7px 10px;
+  font-size:11px;
+  font-weight:600;
+  box-shadow:none;
+}
 .search{width:100%;padding:13px 15px;border:1px solid #594366;border-radius:13px;background:#100b17;color:#fff;outline:none;margin:4px 0 15px}
 .search:focus,input:focus,textarea:focus,select:focus{border-color:#d6b56f!important;box-shadow:0 0 0 3px #e6c27a16}
 .tabs{display:flex;gap:7px;padding:5px;background:#100b17;border:1px solid var(--line);border-radius:14px;margin:13px 0 16px}
@@ -419,14 +429,12 @@ input:focus, textarea:focus, select:focus {
   </div>
 
   <div class="section">
-    <div class="section-head"><h2>Tüm Diziler</h2><button onclick="showPage('featured')">Tümünü gör</button></div>
     <div class="drama-grid" id="homeAllDramaCards">
       <div class="empty">Diziler yükleniyor…</div>
     </div>
   </div>
 
   <div class="section" id="homeDramaSection">
-    <div class="section-head"><h2>Sana Özel</h2><button onclick="showPage('featured')">Tümünü gör</button></div>
     <div class="cards" id="homeDramaCards">
       <div class="empty">Diziler yükleniyor…</div>
     </div>
