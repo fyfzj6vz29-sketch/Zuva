@@ -825,7 +825,8 @@ function addHistory(drama,episode){
 function renderContinueWatching(){
   const box=$('continueWatching');if(!box)return;
   const h=storageGet(userStorageKey('history'),[])[0],d=h&&customDramas.find(x=>String(x.id)===String(h.id));
-  box.innerHTML=d?`<div class="wide" onclick="openCustomDramaById('${safeText(d.id)}')"><div class="thumb">▶</div><div><b>${safeText(d.title)}</b><p>${safeText(h.episodeTitle||'Son izlenen bölüm')} · Devam et</p></div><span class="arrow">›</span></div>`:'<div class="empty">Henüz izleme geçmişin yok. İlk dizini keşfet!</div>';
+  const coverImage=d?.coverUrl?`<img src="${safeText(d.coverUrl)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:11px">`:'▶';
+  box.innerHTML=d?`<div class="wide" onclick="openCustomDramaById('${safeText(d.id)}')"><div class="thumb" style="position:relative;overflow:hidden">${coverImage}</div><div><b>${safeText(d.title)}</b><p>${safeText(h.episodeTitle||'Son izlenen bölüm')} · Devam et</p></div><span class="arrow">›</span></div>`:'<div class="empty">Henüz izleme geçmişin yok. İlk dizini keşfet!</div>';
 }
 function renderRewards(){
   const days=[20,50,50,20,50,20,100],state=getRewardState(),today=state.day;
