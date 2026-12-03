@@ -78,6 +78,14 @@ button:active{transform:scale(.97)}
 .cover-preview.visible{
   display:block;
 }
+.card-title{
+  display:block;
+  margin:10px 2px 0;
+  color:#fff;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.3;
+}
 .card-meta{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin:8px 2px 0}
 .card-meta b{color:#e9d5a9;font-weight:700}
 .wide{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(130deg,#1a1223,#100c17);padding:10px;border:1px solid var(--line);border-radius:15px;margin:9px 0;cursor:pointer}
@@ -393,18 +401,8 @@ input:focus, textarea:focus, select:focus {
 </header>
 
 <main>
+
 <section id="home" class="page active">
-  <div class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">ZUVA ORIGINALS • SHORT DRAMA</div>
-      <h1>Her bölümde<br>yeni bir dünya.</h1>
-      <p>Kısa hikâyeler, büyük duygular. Sana özel dizileri keşfet ve kaldığın yerden devam et.</p>
-      <div class="actions">
-        <button class="primary" onclick="openFirstDrama()">▶ Keşfetmeye Başla</button>
-        <button class="secondary" onclick="showPage('featured')">✦ Öne Çıkanlar</button>
-      </div>
-    </div>
-  </div>
   <div class="section">
     <div class="section-head"><h2>Kategoriler</h2></div>
     <div class="chips" id="homeCategories">
@@ -415,15 +413,29 @@ input:focus, textarea:focus, select:focus {
       <button class="chip" onclick="filterCategory('İntikam',this)">İntikam</button>
     </div>
   </div>
+
+  <div class="section">
+    <div class="section-head"><h2>Tüm Diziler</h2><button onclick="showPage('featured')">Tümünü gör</button></div>
+    <div class="drama-grid" id="homeAllDramaCards">
+      <div class="empty">Diziler yükleniyor…</div>
+    </div>
+  </div>
+
   <div class="section" id="homeDramaSection">
     <div class="section-head"><h2>Sana Özel</h2><button onclick="showPage('featured')">Tümünü gör</button></div>
-    <div class="cards" id="homeDramaCards"><div class="empty">Diziler yükleniyor…</div></div>
+    <div class="cards" id="homeDramaCards">
+      <div class="empty">Diziler yükleniyor…</div>
+    </div>
   </div>
+
   <div class="section">
     <div class="section-head"><h2>Kaldığın Yerden</h2><button onclick="showPage('mylist')">Geçmişim</button></div>
-    <div id="continueWatching"><div class="empty">Henüz izleme geçmişin yok.</div></div>
+    <div id="continueWatching">
+      <div class="empty">Henüz izleme geçmişin yok.</div>
+    </div>
   </div>
 </section>
+
 
 <section id="mylist" class="page">
   <h1 class="page-title">Listem</h1>
@@ -736,7 +748,7 @@ function goBackFromDrama(){showPage(lastPage==='drama'?'home':lastPage);}
 function filterCategory(category,button){
   selectedCategory=category;
   document.querySelectorAll('#homeCategories .chip').forEach(b=>b.classList.toggle('selected',b===button));
-  renderHomeCards();
+  renderAllHomeCards();
 }
 function categoryMatches(drama,query){return query==='Tümü'||String(drama.category||'').toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'));}
 function dramaColor(index){const palettes=[['#a65b84','#26152f'],['#b27c4b','#2c1a2e'],['#496c88','#1d1730'],['#76518c','#171426'],['#7e5c40','#21172b']];const p=palettes[index%palettes.length];return `linear-gradient(145deg,${p[0]},${p[1]})`;}
@@ -751,12 +763,20 @@ function dramaCardHTML(drama,index){
     ?`<img src="${safeText(cover)}" alt="${title}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0">`
     :'';
 
-  return `<article class="card" role="button" tabindex="0" onclick="openCustomDramaById('${safeText(drama.id)}')" onkeydown="if(event.key==='Enter')openCustomDramaById('${safeText(drama.id)}')"><div class="poster" style="${posterStyle}">${coverImage}<strong>${title}</strong></div><small class="card-meta"><b>${cat}</b> • ${count} bölüm</small></article>`;
+  return `<article class="card" role="button" tabindex="0" onclick="openCustomDramaById('${safeText(drama.id)}')" onkeydown="if(event.key==='Enter')openCustomDramaById('${safeText(drama.id)}')"><div class="poster" style="${posterStyle}">${coverImage}</div><div class="card-title">${title}</div><small class="card-meta">${cat} • ${count} bölüm</small></article>`;
 }
 function renderHomeCards(){
   const box=$('homeDramaCards');if(!box)return;
-  const items=customDramas.filter(d=>d.published!==false&&categoryMatches(d,selectedCategory));
+  const items=customDramas.filter(d=>d.published!==false);
   box.innerHTML=items.length?items.map((d,i)=>dramaCardHTML(d,i)).join(''):'<div class="empty">Bu kategoride henüz yayınlanan dizi yok.</div>';
+}
+function renderAllHomeCards(){
+  const box=$('homeAllDramaCards');
+  if(!box)return;
+  const items=customDramas.filter(d=>d.published!==false&&categoryMatches(d,selectedCategory));
+  box.innerHTML=items.length
+    ?items.map((d,i)=>dramaCardHTML(d,i)).join('')
+    :'<div class="empty">Henüz yayınlanmış dizi yok.</div>';
 }
 function renderFeatured(){
   const box=$('featuredGrid');if(!box)return;
@@ -1034,7 +1054,7 @@ async function loadZuvaPublicData(){
   customDramas=(dramas||[]).map(d=>({id:d.id,title:d.title,desc:d.description,category:d.category,coverUrl:d.cover_url||null,published:d.published,episodes:episodes.filter(e=>e.drama_id===d.id).map(e=>({id:e.id,title:e.title,episode_number:e.episode_number,videoUrl:e.video_url,is_free:e.is_free,published:e.published}))}));
   refreshPublicViews();
 }
-function refreshPublicViews(){renderHomeCards();renderFeatured();renderMyList();renderContinueWatching();if(activeCustomDrama){const updated=customDramas.find(d=>String(d.id)===String(activeCustomDrama.id));if(updated){activeCustomDrama=updated;renderEpisodes();updateDetailSaveButton();}}}
+function refreshPublicViews(){renderHomeCards();renderAllHomeCards();renderFeatured();renderMyList();renderContinueWatching();if(activeCustomDrama){const updated=customDramas.find(d=>String(d.id)===String(activeCustomDrama.id));if(updated){activeCustomDrama=updated;renderEpisodes();updateDetailSaveButton();}}}
 function renderAdmin(){
   const box=$('adminList');if(!box)return;
   box.innerHTML=customDramas.length?customDramas.map((d,i)=>`<div class="admin-item"><div><b>${safeText(d.title)}</b><div style="color:#b8aabe;font-size:10px;margin-top:4px">${safeText(d.category||'Dram')} · ${(d.episodes||[]).length} bölüm · ${d.published?'Yayında':'Taslak'}</div></div><div class="admin-actions"><button onclick="changeDramaCover(${i})">Kapağı değiştir</button><button onclick="manageEpisodes(${i})">Bölümler</button><button onclick="toggleDramaPublished(${i})">${d.published?'Yayından kaldır':'Yayınla'}</button></div></div>`).join(''):'<div class="empty">Henüz dizi eklenmemiş.</div>';
