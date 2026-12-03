@@ -746,11 +746,12 @@ function dramaCardHTML(drama,index){
   const cat=safeText(drama.category||'Dram');
   const cover=drama.coverUrl;
 
-  const posterStyle=cover
-    ?`background:linear-gradient(0deg,#050408f2,transparent 72%),url('${safeText(cover)}') center/cover no-repeat`
-    :`background:${dramaColor(index)}`;
+  const posterStyle=`background:${dramaColor(index)}`;
+  const coverImage=cover
+    ?`<img src="${safeText(cover)}" alt="${title}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0">`
+    :'';
 
-  return `<article class="card" role="button" tabindex="0" onclick="openCustomDramaById('${safeText(drama.id)}')" onkeydown="if(event.key==='Enter')openCustomDramaById('${safeText(drama.id)}')"><div class="poster ${cover?'has-cover':''}" style="${posterStyle}"><strong>${title}</strong></div><small class="card-meta"><b>${cat}</b> • ${count} bölüm</small></article>`;
+  return `<article class="card" role="button" tabindex="0" onclick="openCustomDramaById('${safeText(drama.id)}')" onkeydown="if(event.key==='Enter')openCustomDramaById('${safeText(drama.id)}')"><div class="poster" style="${posterStyle}">${coverImage}<strong>${title}</strong></div><small class="card-meta"><b>${cat}</b> • ${count} bölüm</small></article>`;
 }
 function renderHomeCards(){
   const box=$('homeDramaCards');if(!box)return;
