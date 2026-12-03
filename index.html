@@ -1027,7 +1027,7 @@ async function loadZuvaPublicData(){
     if(result.error){console.error('ZUVA bölümleri yüklenemedi:',result.error);return;}
     episodes=result.data||[];
   }
-  customDramas=(dramas||[]).map(d=>({id:d.id,title:d.title,desc:d.description,category:d.category,coverUrl:d.cover_url||null,published:d.published,episodes:.filter(e=>e.drama_id===d.id).map(e=>({id:e.id,title:e.title,episode_number:e.episode_number,videoUrl:e.video_url,is_free:e.is_free,published:e.published}))}));
+  customDramas=(dramas||[]).map(d=>({id:d.id,title:d.title,desc:d.description,category:d.category,coverUrl:d.cover_url||null,published:d.published,episodes:episodes.filter(e=>e.drama_id===d.id).map(e=>({id:e.id,title:e.title,episode_number:e.episode_number,videoUrl:e.video_url,is_free:e.is_free,published:e.published}))}));
   refreshPublicViews();
 }
 function refreshPublicViews(){renderHomeCards();renderFeatured();renderMyList();renderContinueWatching();if(activeCustomDrama){const updated=customDramas.find(d=>String(d.id)===String(activeCustomDrama.id));if(updated){activeCustomDrama=updated;renderEpisodes();updateDetailSaveButton();}}}
