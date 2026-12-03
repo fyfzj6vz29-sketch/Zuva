@@ -518,6 +518,10 @@ input:focus, textarea:focus, select:focus {
       <h3 style="margin:0">Yeni dizi ekle</h3>
       <label for="newTitle">Dizi adı</label><input id="newTitle" maxlength="100" placeholder="Örn. ZUVA Test">
       <label for="newDesc">Kısa açıklama</label><textarea id="newDesc" placeholder="Dizinin kısa konusu…"></textarea>
+      <label for="newCover">Dizi kapak fotoğrafı</label>
+<input id="newCover" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewNewCover(event)">
+<img id="newCoverPreview" class="cover-preview" alt="Kapak önizlemesi">
+<p class="note">JPG, PNG veya WEBP · En fazla 5 MB</p>
       <label for="newCategory">Kategori</label>
       <select id="newCategory"><option value="Dram">Dram</option><option value="Romantik">Romantik</option><option value="Gerilim">Gerilim</option><option value="İntikam">İntikam</option><option value="Aşk">Aşk</option></select>
       <button class="primary" onclick="addDrama()" style="width:100%">＋ Diziyi Kaydet</button>
