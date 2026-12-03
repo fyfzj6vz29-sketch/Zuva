@@ -744,7 +744,12 @@ function dramaCardHTML(drama,index){
   const title=safeText(drama.title||'ZUVA Yapımı');
   const count=(drama.episodes||[]).filter(e=>e.published!==false).length;
   const cat=safeText(drama.category||'Dram');
-  return `<article class="card" role="button" tabindex="0" onclick="openCustomDramaById('${safeText(drama.id)}')" onkeydown="if(event.key==='Enter')openCustomDramaById('${safeText(drama.id)}')"><div class="poster" style="--art:${dramaColor(index)}"><strong>${title}</strong></div><small class="card-meta"><b>${cat}</b> • ${count} bölüm</small></article>`;
+  const cover=drama.coverUrl;
+  const posterStyle=cover
+    ?`background-image:linear-gradient(0deg,#050408f2,transparent 72%),url("${safeText(cover)}")`
+    :`--art:${dramaColor(index)}`;
+
+  return `<article class="card" role="button" tabindex="0" onclick="openCustomDramaById('${safeText(drama.id)}')" onkeydown="if(event.key==='Enter')openCustomDramaById('${safeText(drama.id)}')"><div class="poster ${cover?'has-cover':''}" style="${posterStyle}"><strong>${title}</strong></div><small class="card-meta"><b>${cat}</b> • ${count} bölüm</small></article>`;
 }
 function renderHomeCards(){
   const box=$('homeDramaCards');if(!box)return;
@@ -765,7 +770,7 @@ function openCustomDramaById(id){
   $('detailTitle').textContent=activeCustomDrama.title||'ZUVA';
   $('detailDesc').textContent=activeCustomDrama.desc||'Bu dizi için henüz açıklama eklenmedi.';
   $('detailMeta').textContent=(activeCustomDrama.category||'Dram')+' • '+(activeCustomDrama.episodes||[]).length+' bölüm';
-  $('detailArt').style.background=`${dramaColor(index)},linear-gradient(0deg,#08060d,transparent 78%)`;
+  $('detailArt').style.background=activeCustomDrama.coverUrl?`linear-gradient(0deg,#08060d,transparent 78%),url("${activeCustomDrama.coverUrl}") center/cover no-repeat`:`${dramaColor(index)},linear-gradient(0deg,#08060d,transparent 78%)`;
   renderEpisodes();
   updateDetailSaveButton();
   showPage('drama');
@@ -1028,7 +1033,7 @@ async function loadZuvaPublicData(){
 function refreshPublicViews(){renderHomeCards();renderFeatured();renderMyList();renderContinueWatching();if(activeCustomDrama){const updated=customDramas.find(d=>String(d.id)===String(activeCustomDrama.id));if(updated){activeCustomDrama=updated;renderEpisodes();updateDetailSaveButton();}}}
 function renderAdmin(){
   const box=$('adminList');if(!box)return;
-  box.innerHTML=customDramas.length?customDramas.map((d,i)=>`<div class="admin-item"><div><b>${safeText(d.title)}</b><div style="color:#b8aabe;font-size:10px;margin-top:4px">${safeText(d.category||'Dram')} · ${(d.episodes||[]).length} bölüm · ${d.published?'Yayında':'Taslak'}</div></div><div class="admin-actions"><button onclick="manageEpisodes(${i})">Bölümler</button><button onclick="toggleDramaPublished(${i})">${d.published?'Yayından kaldır':'Yayınla'}</button></div></div>`).join(''):'<div class="empty">Henüz dizi eklenmemiş.</div>';
+  box.innerHTML=customDramas.length?customDramas.map((d,i)=>`<div class="admin-item"><div><b>${safeText(d.title)}</b><div style="color:#b8aabe;font-size:10px;margin-top:4px">${safeText(d.category||'Dram')} · ${(d.episodes||[]).length} bölüm · ${d.published?'Yayında':'Taslak'}</div></div><div class="admin-actions"><button onclick="changeDramaCover(${i})">Kapağı değiştir</button><button onclick="manageEpisodes(${i})">Bölümler</button><button onclick="toggleDramaPublished(${i})">${d.published?'Yayından kaldır':'Yayınla'}</button></div></div>`).join(''):'<div class="empty">Henüz dizi eklenmemiş.</div>';
 }
 function previewNewCover(event){
   const file=event.target.files?.[0],preview=$('newCoverPreview');
