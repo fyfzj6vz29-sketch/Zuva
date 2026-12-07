@@ -1125,7 +1125,6 @@ function openCustomDramaById(id){
   $('detailTitle').textContent=activeCustomDrama.title||'ZUVA';
   $('detailDesc').textContent=activeCustomDrama.desc||'Bu dizi için henüz açıklama eklenmedi.';
   $('detailMeta').textContent=(activeCustomDrama.category||'Dram')+' • '+(activeCustomDrama.episodes||[]).length+' bölüm';
-  $('detailArt').style.background=activeCustomDrama.coverUrl?`linear-gradient(0deg,#08060d,transparent 78%),url("${activeCustomDrama.coverUrl}") center/cover no-repeat`:`${dramaColor(index)},linear-gradient(0deg,#08060d,transparent 78%)`;
   renderEpisodes();
   updateDetailSaveButton();
   showPage('drama');
