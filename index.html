@@ -413,6 +413,115 @@ header {
 body {
   padding-top: 0 !important;
 }
+/* SON EKLENENLER CAROUSEL */
+.home-carousel{position:relative;margin:0 0 16px}
+.carousel-track{position:relative;height:320px;overflow:hidden;border-radius:20px;background:#171020}
+.carousel-slide{position:absolute;inset:0;display:flex;align-items:flex-end;padding:20px;background-size:cover;background-position:center;opacity:0;transition:opacity .6s;pointer-events:none;cursor:pointer;background-image:linear-gradient(135deg,#49334e,#15101a)}
+.carousel-slide.is-active{opacity:1;pointer-events:auto}
+.carousel-slide-copy{width:100%;padding:18px;background:linear-gradient(0deg,#08060df0,transparent);color:white}
+.carousel-slide-copy>span{font-size:10px;letter-spacing:2px;color:#e6c27a}
+.carousel-slide-copy h2{font-size:28px;margin:8px 0}
+.carousel-slide-copy p{font-size:12px;margin:0 0 12px}
+.carousel-slide-copy b{display:inline-block;background:#e6c27a;color:#171020;padding:9px 14px;border-radius:20px;font-size:11px}
+.carousel-dots{display:flex;justify-content:center;gap:6px;padding-top:10px}
+.carousel-dots button{width:7px;height:7px;border:0;border-radius:10px;background:#65566c;padding:0}
+.carousel-dots button.active{width:22px;background:#e6c27a}
+.continue-section{margin-top:18px}
+.continue-section .section-head{margin-bottom:8px}
+/* SON EKLENEN DİZİLER SLIDER */
+.home-carousel{
+  position:relative;
+  margin:0 0 16px;
+}
+
+.carousel-track{
+  position:relative;
+  height:320px;
+  overflow:hidden;
+  border-radius:20px;
+  background:#171020;
+}
+
+.carousel-slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:flex-end;
+  padding:20px;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity .6s ease;
+  pointer-events:none;
+  cursor:pointer;
+  background-image:linear-gradient(135deg,#49334e,#15101a);
+}
+
+.carousel-slide.is-active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.carousel-slide-copy{
+  width:100%;
+  padding:18px;
+  background:linear-gradient(0deg,#08060df0,transparent);
+  color:white;
+}
+
+.carousel-slide-copy>span{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#e6c27a;
+}
+
+.carousel-slide-copy h2{
+  font-size:28px;
+  margin:8px 0;
+}
+
+.carousel-slide-copy p{
+  font-size:12px;
+  margin:0 0 12px;
+}
+
+.carousel-slide-copy b{
+  display:inline-block;
+  background:#e6c27a;
+  color:#171020;
+  padding:9px 14px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.carousel-dots{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  padding-top:10px;
+}
+
+.carousel-dots button{
+  width:7px;
+  height:7px;
+  border:0;
+  border-radius:10px;
+  background:#65566c;
+  padding:0;
+}
+
+.carousel-dots button.active{
+  width:22px;
+  background:#e6c27a;
+}
+
+.continue-section{
+  margin-top:18px;
+}
+
+.continue-section .section-head{
+  margin-bottom:8px;
+}
 </style>
 </head>
 <body>
@@ -428,36 +537,39 @@ body {
 
 <main>
 
+
 <section id="home" class="page active">
+
+  <!-- SON EKLENEN DİZİLER CAROUSEL -->
   <div class="section">
-    <div class="chips" id="homeCategories">
-      <button class="chip selected" onclick="filterCategory('Tümü',this)">Tümü</button>
-      <button class="chip" onclick="filterCategory('Romantik',this)">Romantik</button>
-      <button class="chip" onclick="filterCategory('Dram',this)">Dram</button>
-      <button class="chip" onclick="filterCategory('Gerilim',this)">Gerilim</button>
-      <button class="chip" onclick="filterCategory('İntikam',this)">İntikam</button>
+    <div class="home-carousel" id="homeCarousel">
+      <div class="carousel-track" id="homeCarouselTrack">
+        <div class="empty">Diziler yükleniyor…</div>
+      </div>
+      <div class="carousel-dots" id="homeCarouselDots"></div>
     </div>
   </div>
 
+  <!-- TÜM DİZİLER -->
   <div class="section">
     <div class="drama-grid" id="homeAllDramaCards">
       <div class="empty">Diziler yükleniyor…</div>
     </div>
   </div>
 
-  <div class="section" id="homeDramaSection">
-    <div class="cards" id="homeDramaCards">
-      <div class="empty">Diziler yükleniyor…</div>
+  <!-- KALDIĞIN YERDEN -->
+  <div class="section continue-section">
+    <div class="section-head">
+      <h2>Kaldığın Yerden</h2>
+      <button onclick="showPage('mylist')">Geçmişim</button>
     </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><h2>Kaldığın Yerden</h2><button onclick="showPage('mylist')">Geçmişim</button></div>
     <div id="continueWatching">
       <div class="empty">Henüz izleme geçmişin yok.</div>
     </div>
   </div>
+
 </section>
+
 
 
 <section id="mylist" class="page">
@@ -793,14 +905,80 @@ function renderHomeCards(){
   const items=customDramas.filter(d=>d.published!==false);
   box.innerHTML=items.length?items.map((d,i)=>dramaCardHTML(d,i)).join(''):'<div class="empty">Bu kategoride henüz yayınlanan dizi yok.</div>';
 }
+
 function renderAllHomeCards(){
   const box=$('homeAllDramaCards');
   if(!box)return;
-  const items=customDramas.filter(d=>d.published!==false&&categoryMatches(d,selectedCategory));
+
+  const items=customDramas.filter(d=>d.published!==false);
+
   box.innerHTML=items.length
     ?items.map((d,i)=>dramaCardHTML(d,i)).join('')
     :'<div class="empty">Henüz yayınlanmış dizi yok.</div>';
+
+  renderHomeCarousel();
 }
+
+let homeCarouselIndex=0;
+let homeCarouselTimer=null;
+
+function renderHomeCarousel(){
+  const track=$('homeCarouselTrack');
+  const dots=$('homeCarouselDots');
+  if(!track||!dots)return;
+
+  const items=customDramas
+    .filter(d=>d.published!==false)
+    .slice(0,10);
+
+  if(!items.length){
+    track.innerHTML='<div class="empty">Henüz yayınlanmış dizi yok.</div>';
+    dots.innerHTML='';
+    return;
+  }
+
+  homeCarouselIndex=Math.min(homeCarouselIndex,items.length-1);
+
+  track.innerHTML=items.map((d,i)=>`
+    <article class="carousel-slide ${i===homeCarouselIndex?'is-active':''}"
+      onclick="openCustomDramaById('${safeText(d.id)}')"
+      style="${d.coverUrl ? `background-image:linear-gradient(0deg,#08060df2,transparent 78%),url('${safeText(d.coverUrl)}')` : ''}">
+      <div class="carousel-slide-copy">
+        <span>SON EKLENEN</span>
+        <h2>${safeText(d.title||'ZUVA Yapımı')}</h2>
+        <p>${safeText(d.category||'Dram')} · ${(d.episodes||[]).filter(e=>e.published!==false).length} bölüm</p>
+        <b>Hikâyeyi Keşfet ›</b>
+      </div>
+    </article>
+  `).join('');
+
+  dots.innerHTML=items.map((_,i)=>`
+    <button class="${i===homeCarouselIndex?'active':''}"
+      aria-label="Slayt ${i+1}"
+      onclick="setHomeCarousel(${i})"></button>
+  `).join('');
+
+  if(homeCarouselTimer)clearInterval(homeCarouselTimer);
+
+  if(items.length>1){
+    homeCarouselTimer=setInterval(()=>{
+      setHomeCarousel((homeCarouselIndex+1)%items.length);
+    },4500);
+  }
+}
+
+function setHomeCarousel(index){
+  const slides=[...document.querySelectorAll('.carousel-slide')];
+  const dots=[...document.querySelectorAll('.carousel-dots button')];
+
+  if(!slides.length)return;
+
+  homeCarouselIndex=(index+slides.length)%slides.length;
+
+  slides.forEach((s,i)=>s.classList.toggle('is-active',i===homeCarouselIndex));
+  dots.forEach((d,i)=>d.classList.toggle('active',i===homeCarouselIndex));
+}
+
 function renderFeatured(){
   const box=$('featuredGrid');if(!box)return;
   const q=($('featuredSearch')?.value||'').trim().toLocaleLowerCase('tr');
