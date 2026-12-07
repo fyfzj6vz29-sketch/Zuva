@@ -1582,6 +1582,10 @@ function backupZuvaData(){
     else {await zuvaDB.auth.signOut();await loadZuvaPublicData();}
   }else await loadZuvaPublicData();
   if(!adminVerified)$('adminTools').style.display='none';
+  const loader=$('zuvaLoader');
+if(loader){
+  setTimeout(()=>loader.classList.add('hide'),350);
+}
 })();
 </script>
 </body>
