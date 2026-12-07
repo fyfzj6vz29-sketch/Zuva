@@ -679,16 +679,20 @@ body {
 
 <section id="drama" class="page">
   <button class="secondary" onclick="goBackFromDrama()" style="margin-bottom:14px">← Geri</button>
-  <div class="detail-art" id="detailArt"><h1 id="detailTitle">ZUVA</h1></div>
-  <p class="page-sub" id="detailDesc" style="margin:12px 0 5px"></p>
-  <div class="detail-meta" id="detailMeta"></div>
-  <div class="actions" style="margin:12px 0 20px">
+
+  <div class="detail-title-row">
+    <h1 id="detailTitle">ZUVA</h1>
     <button class="primary" id="detailListButton" onclick="toggleSavedActiveDrama()">＋ Listeme Ekle</button>
   </div>
+
+  <div class="detail-meta" id="detailMeta"></div>
+  <p class="page-sub" id="detailDesc" style="margin:14px 0 20px"></p>
+
   <div id="inlinePlayer" class="inline-player" style="display:none">
     <div class="inline-player-head"><strong id="inlinePlayerTitle">ZUVA • Oynatılıyor</strong><button type="button" onclick="closeInlinePlayer()" aria-label="Videoyu kapat">×</button></div>
     <video id="inlineVideo" controls playsinline preload="metadata"></video>
   </div>
+
   <h2 style="font:23px Georgia,serif">Bölümler</h2>
   <div id="episodes"><div class="empty">Bölümler yükleniyor…</div></div>
   <p class="note">Ücretsiz bölümler ve kilitli içerik erişimi, bölümün Supabase kaydındaki erişim ayarlarına göre belirlenir.</p>
