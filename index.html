@@ -579,6 +579,71 @@ body {
   color:#e6c27a;
   font-size:12px;
 }
+/* ZUVA AÇILIŞ EKRANI */
+#zuvaLoader{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#08060d;
+  transition:opacity .6s ease,visibility .6s ease;
+}
+
+#zuvaLoader.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.zuva-loader-content{
+  width:190px;
+  text-align:center;
+}
+
+.zuva-loader-logo{
+  font-size:43px;
+  font-weight:950;
+  letter-spacing:9px;
+  background:linear-gradient(110deg,#fff,#e6c27a,#fff);
+  background-size:200% auto;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:zuvaShine 2s linear infinite;
+}
+
+.zuva-loader-line{
+  height:2px;
+  margin:22px 0 15px;
+  background:#ffffff18;
+  overflow:hidden;
+}
+
+.zuva-loader-line span{
+  display:block;
+  width:40%;
+  height:100%;
+  background:#e6c27a;
+  box-shadow:0 0 12px #e6c27a;
+  animation:zuvaLoading 1.3s ease-in-out infinite;
+}
+
+.zuva-loader-content p{
+  color:#b8aabe;
+  font-size:9px;
+  letter-spacing:4px;
+}
+
+@keyframes zuvaShine{
+  to{background-position:200% center}
+}
+
+@keyframes zuvaLoading{
+  from{transform:translateX(-110%)}
+  to{transform:translateX(350%)}
+}
 </style>
 </head>
 <body>
