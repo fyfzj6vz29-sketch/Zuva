@@ -549,6 +549,36 @@ body {
 .continue-section .section-head{
   margin-bottom:8px;
 }
+/* DİZİ DETAY BAŞLIK TASARIMI */
+.detail-title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:8px 0 10px;
+}
+
+.detail-title-row h1{
+  font:30px Georgia,serif;
+  line-height:1.15;
+  margin:0;
+  color:#fff;
+  flex:1;
+  min-width:0;
+}
+
+.detail-title-row .primary{
+  flex-shrink:0;
+  padding:11px 13px;
+  font-size:11px;
+  border-radius:12px;
+}
+
+.detail-meta{
+  margin:8px 0 12px;
+  color:#e6c27a;
+  font-size:12px;
+}
 </style>
 </head>
 <body>
@@ -1137,6 +1167,8 @@ function renderEpisodes(){
     const free=episodeIsFree(ep,idx),row=document.createElement('div');row.className='episode';
     row.innerHTML=`<div class="ep-img">${free?'▶':'🔒'}</div><div class="episode-copy"><b>${safeText(ep.title||((idx+1)+'. Bölüm'))}</b><small>${free?'Ücretsiz':'Kilitli bölüm'}</small></div><button>${free?'İzle':'Kilidi Aç'}</button>`;
     row.querySelector('button').onclick=()=>{if(!free){showPaywall(ep);return;}startVerticalPlayer(idx);};
+    row.onclick=()=>{if(!free){showPaywall(ep);return;}startVerticalPlayer(idx);};
+    row.style.cursor='pointer';
     box.appendChild(row);
   });
 }
