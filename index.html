@@ -740,6 +740,54 @@ nav .search-nav.active{box-shadow:0 0 0 3px #ff4fb822,0 7px 22px #e92c9855}
 @media(min-width:700px){.drama-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.carousel-track{height:380px}.home-welcome h1{font-size:32px}}
 @media(max-width:370px){.carousel-track{height:295px}.home-welcome h1{font-size:24px}.home-category{padding:8px 12px}}
 
+/* ZUVA ALT MENÜ YENİ TASARIM */
+
+body:has(#home.page.active) nav[aria-label="Ana gezinme"] {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  align-items: center;
+  gap: 0;
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+  background: #09080d;
+  border-top: 1px solid #25212b;
+}
+
+body:has(#home.page.active) nav[aria-label="Ana gezinme"] button {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 58px;
+  padding: 5px 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #85808c !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+body:has(#home.page.active) nav[aria-label="Ana gezinme"] button i {
+  font-size: 23px;
+  line-height: 1;
+}
+
+body:has(#home.page.active) nav[aria-label="Ana gezinme"] button.active {
+  color: #ff55b2 !important;
+}
+
+body:has(#home.page.active) nav[aria-label="Ana gezinme"] button.search-nav {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  border-radius: 0 !important;
+}
+
 </style>
 </head>
 <body>
@@ -1400,13 +1448,29 @@ body:has(#home.page.active) #home {
 </section>
 </main>
 
+
 <nav aria-label="Ana gezinme">
-  <button class="active" data-page="home" onclick="showPage('home',this)"><i>⌂</i><span>Ana Sayfa</span></button>
-  <button data-page="mylist" onclick="showPage('mylist',this)"><i>♡</i><span>Listem</span></button>
-  <button class="search-nav" data-page="featured" onclick="showPage('featured',this)"><i>⌕</i><span>Dizi Ara</span></button>
-  <button data-page="rewards" onclick="showPage('rewards',this)"><i>♛</i><span>Ödül</span></button>
-  <button data-page="profile" onclick="showPage('profile',this)"><i>◉</i><span>Profil</span></button>
+  <button class="active" data-page="home" onclick="showPage('home',this)">
+    <i>⌂</i><span>Ana Sayfa</span>
+  </button>
+
+  <button data-page="featured" onclick="showPage('featured',this)">
+    <i>▣</i><span>Senin İçin</span>
+  </button>
+
+  <button data-page="rewards" onclick="showPage('rewards',this)">
+    <i>♛</i><span>Ödüller</span>
+  </button>
+
+  <button data-page="mylist" onclick="showPage('mylist',this)">
+    <i>♡</i><span>Benim Listem</span>
+  </button>
+
+  <button data-page="profile" onclick="showPage('profile',this)">
+    <i>◯</i><span>Profil</span>
+  </button>
 </nav>
+
 
 <div id="paywall" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
   <div class="paywall-top"><button class="paywall-back" onclick="closePaywall()" aria-label="Kapat">×</button><div class="paywall-brand">ZUVA</div></div>
