@@ -763,55 +763,495 @@ nav .search-nav.active{box-shadow:0 0 0 3px #ff4fb822,0 7px 22px #e92c9855}
 <main>
 
 
+
 <section id="home" class="page active">
-  <div class="home-welcome">
-    <div><span class="home-kicker">ZUVA'YA HOŞ GELDİN</span><h1>Hikâyeni <em>keşfet.</em></h1></div>
-    <span class="home-spark">✦</span>
-  </div>
-  <label class="home-search-wrap" for="homeSearch"><span>⌕</span><input id="homeSearch" type="search" placeholder="Dizi veya hikâye ara…" oninput="renderAllHomeCards()"></label>
-  <div class="home-category-wrap">
-    <div class="home-category-head"><span>KATEGORİLER</span><small>Keşfet</small></div>
-    <div class="home-categories" id="homeCategories">
-      <button class="home-category active" onclick="filterCategory('Tümü',this)">Tümü</button>
-      <button class="home-category" onclick="filterCategory('Dram',this)">Dram</button>
-      <button class="home-category" onclick="filterCategory('Romantik',this)">Romantik</button>
-      <button class="home-category" onclick="filterCategory('Gerilim',this)">Gerilim</button>
-      <button class="home-category" onclick="filterCategory('İntikam',this)">İntikam</button>
-      <button class="home-category" onclick="filterCategory('Aşk',this)">Aşk</button>
-    </div>
+
+  <style>
+    /* ZUVA ANA SAYFA TASARIMI */
+
+    #home {
+      background: #08080b;
+      color: #fff;
+      min-height: 100vh;
+      padding: 10px 15px 115px !important;
+    }
+
+    #home .home-topbar {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    #home .home-search-wrap {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 13px;
+      margin: 0;
+      background: #29272d;
+      border: none;
+      border-radius: 11px;
+    }
+
+    #home .home-search-wrap span {
+      color: #aaa5b0;
+      font-size: 23px;
+    }
+
+    #home .home-search-wrap input {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: none !important;
+      outline: none;
+      background: transparent !important;
+      color: #fff;
+      font-size: 12px;
+      box-shadow: none !important;
+    }
+
+    #home .home-search-wrap input::placeholder {
+      color: #aaa5b0;
+    }
+
+    #home .home-vip {
+      border: none;
+      background: transparent;
+      color: #ffc66d;
+      font-size: 15px;
+      font-weight: 900;
+      font-style: italic;
+      white-space: nowrap;
+      padding: 8px 2px;
+    }
+
+    #home .home-vip span {
+      font-size: 22px;
+      vertical-align: middle;
+    }
+
+    /* ÜST KATEGORİLER */
+
+    #home .home-feed-tabs {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+      white-space: nowrap;
+      margin: 0 -15px 14px;
+      padding: 0 16px 9px;
+      scrollbar-width: none;
+    }
+
+    #home .home-feed-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    #home .home-feed-tab {
+      position: relative;
+      flex: 0 0 auto;
+      border: none;
+      background: transparent;
+      color: #aaa6b0;
+      font-size: 14px;
+      font-weight: 850;
+      padding: 7px 0 10px;
+    }
+
+    #home .home-feed-tab.active {
+      color: #fff;
+    }
+
+    #home .home-feed-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 20%;
+      right: 20%;
+      bottom: 0;
+      height: 3px;
+      background: #fff;
+      border-radius: 5px;
+    }
+
+    /* EK KATEGORİLER */
+
+    #home .home-categories {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      margin: 0 -15px 14px;
+      padding: 0 15px 5px;
+      scrollbar-width: none;
+    }
+
+    #home .home-categories.visible {
+      display: flex;
+    }
+
+    #home .home-category {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border: 1px solid #38333d;
+      border-radius: 5px;
+      background: #19171d;
+      color: #ccc5d0;
+      font-size: 11px;
+    }
+
+    #home .home-category.active {
+      background: #e52a9a;
+      border-color: #e52a9a;
+      color: #fff;
+    }
+
+    /* DİZİ KARTLARI */
+
+    #home .home-all-section {
+      margin: 0;
+    }
+
+    #home .drama-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 14px 10px;
+    }
+
+    #home .drama-grid .card {
+      width: 100%;
+      min-width: 0;
+      flex: initial;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #home .drama-grid .poster {
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      overflow: hidden;
+      border: none;
+      border-radius: 10px;
+      background-color: #19171d;
+      box-shadow: none;
+    }
+
+    #home .drama-grid .poster::before {
+      background: linear-gradient(
+        0deg,
+        rgba(0,0,0,.38),
+        transparent 38%
+      );
+    }
+
+    #home .drama-grid .poster::after {
+      display: none;
+    }
+
+    #home .drama-grid .poster img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    #home .drama-grid .card-title {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      margin: 8px 1px 0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    #home .drama-grid .card-meta {
+      display: inline-block;
+      margin: 7px 1px 0;
+      padding: 5px 9px;
+      border-radius: 5px;
+      background: #29252e;
+      color: #d0c8d3;
+      font-size: 10px;
+    }
+
+    /* İZLEMEYE DEVAM ET */
+
+    #home .continue-section {
+      margin-top: 27px;
+    }
+
+    #home .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    #home .section-head h2 {
+      color: #fff;
+      font-size: 17px;
+    }
+
+    #home .section-head button {
+      color: #e9a8d2;
+      background: transparent;
+      border: none;
+    }
+
+    /* MOBİL UYUMLULUK */
+
+    @media (min-width: 700px) {
+      #home .drama-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 370px) {
+      #home .home-feed-tabs {
+        gap: 17px;
+      }
+
+      #home .home-feed-tab {
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <!-- ÜST ARAMA -->
+  <div class="home-topbar">
+
+    <label class="home-search-wrap" for="homeSearch">
+      <span>⌕</span>
+
+      <input
+        id="homeSearch"
+        type="search"
+        placeholder="Dizi veya hikâye ara..."
+        oninput="renderAllHomeCards()"
+      >
+    </label>
+
+    <button class="home-vip" onclick="showVipInfo()">
+      <span>👑</span> VIP
+    </button>
+
   </div>
 
-  <!-- SON EKLENEN DİZİLER CAROUSEL -->
-  <div class="section">
-    <div class="section-head home-section-title"><h2>Öne Çıkanlar</h2><span>Senin için seçtik</span></div>
-    <div class="home-carousel" id="homeCarousel">
-      <div class="carousel-track" id="homeCarouselTrack">
-        <div class="empty">Diziler yükleniyor…</div>
-      </div>
-      <div class="carousel-dots" id="homeCarouselDots"></div>
-    </div>
+  <!-- POPÜLER MENÜSÜ -->
+  <div class="home-feed-tabs">
+
+    <button
+      class="home-feed-tab active"
+      onclick="filterHomeTab('popular',this)"
+    >
+      POPÜLER
+    </button>
+
+    <button
+      class="home-feed-tab"
+      onclick="filterHomeTab('ranking',this)"
+    >
+      SIRALAMA
+    </button>
+
+    <button
+      class="home-feed-tab"
+      onclick="filterHomeTab('new',this)"
+    >
+      YENİ
+    </button>
+
+    <button
+      class="home-feed-tab"
+      onclick="filterHomeTab('top10',this)"
+    >
+      🔥 TOP10
+    </button>
+
+    <button
+      class="home-feed-tab"
+      onclick="toggleHomeCategories(this)"
+    >
+      KATEGORİ
+    </button>
+
+  </div>
+
+  <!-- ALT KATEGORİLER -->
+  <div class="home-categories" id="homeCategories">
+
+    <button
+      class="home-category active"
+      onclick="filterCategory('Tümü',this)"
+    >
+      Tümü
+    </button>
+
+    <button
+      class="home-category"
+      onclick="filterCategory('Dram',this)"
+    >
+      Dram
+    </button>
+
+    <button
+      class="home-category"
+      onclick="filterCategory('Romantik',this)"
+    >
+      Romantik
+    </button>
+
+    <button
+      class="home-category"
+      onclick="filterCategory('Gerilim',this)"
+    >
+      Gerilim
+    </button>
+
+    <button
+      class="home-category"
+      onclick="filterCategory('İntikam',this)"
+    >
+      İntikam
+    </button>
+
+    <button
+      class="home-category"
+      onclick="filterCategory('Aşk',this)"
+    >
+      Aşk
+    </button>
+
   </div>
 
   <!-- TÜM DİZİLER -->
   <div class="section home-all-section">
-    <div class="section-head home-section-title"><h2>Tüm Diziler</h2><span>Yeni hikâyeler</span></div>
-    <div class="drama-grid" id="homeAllDramaCards">
-      <div class="empty">Diziler yükleniyor…</div>
+
+    <div
+      class="drama-grid"
+      id="homeAllDramaCards"
+    >
+      <div class="empty">
+        Diziler yükleniyor...
+      </div>
     </div>
+
   </div>
 
   <!-- KALDIĞIN YERDEN -->
   <div class="section continue-section">
+
     <div class="section-head">
       <h2>Kaldığın Yerden</h2>
-      <button onclick="showPage('mylist')">Geçmişim</button>
+
+      <button onclick="showPage('mylist')">
+        Geçmişim
+      </button>
     </div>
+
     <div id="continueWatching">
-      <div class="empty">Henüz izleme geçmişin yok.</div>
+      <div class="empty">
+        Henüz izleme geçmişin yok.
+      </div>
     </div>
+
   </div>
 
+  <script>
+    /* ANA SAYFA SEKME YÖNETİMİ */
+
+    window.zuvaHomeTab = 'popular';
+
+    window.filterHomeTab = function(tab, button) {
+
+      window.zuvaHomeTab = tab;
+
+      document
+        .querySelectorAll('#home .home-feed-tab')
+        .forEach(item => item.classList.remove('active'));
+
+      button.classList.add('active');
+
+      renderAllHomeCards();
+    };
+
+    /* KATEGORİLERİ AÇ / KAPAT */
+
+    window.toggleHomeCategories = function(button) {
+
+      const categories = document.getElementById('homeCategories');
+
+      const isVisible = categories.classList.toggle('visible');
+
+      document
+        .querySelectorAll('#home .home-feed-tab')
+        .forEach(item => item.classList.remove('active'));
+
+      button.classList.add('active');
+
+      if (!isVisible) {
+        button.classList.remove('active');
+      }
+    };
+
+    /* DİZİLERİ LİSTELE */
+
+    window.renderAllHomeCards = function() {
+
+      const box = document.getElementById('homeAllDramaCards');
+
+      if (!box) return;
+
+      const search = (
+        document.getElementById('homeSearch')?.value || ''
+      ).trim().toLocaleLowerCase('tr');
+
+      let items = customDramas.filter(drama => {
+
+        const title = String(drama.title || '')
+          .toLocaleLowerCase('tr');
+
+        const matchesSearch = title.includes(search);
+
+        const matchesCategory = categoryMatches(
+          drama,
+          selectedCategory
+        );
+
+        return (
+          drama.published !== false &&
+          matchesSearch &&
+          matchesCategory
+        );
+
+      });
+
+      if (window.zuvaHomeTab === 'top10') {
+        items = items.slice(0, 10);
+      }
+
+      box.innerHTML = items.length
+        ? items.map((drama,index) =>
+            dramaCardHTML(drama,index)
+          ).join('')
+        : '<div class="empty">Bu kategoride yayınlanmış dizi bulunamadı.</div>';
+
+    };
+
+  </script>
+
 </section>
+
 
 
 
