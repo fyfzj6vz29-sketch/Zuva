@@ -768,6 +768,19 @@ nav .search-nav.active{box-shadow:0 0 0 3px #ff4fb822,0 7px 22px #e92c9855}
 
   <style>
     /* ZUVA ANA SAYFA TASARIMI */
+    
+/* ANA SAYFADA ESKİ HEADER'I GİZLE */
+body:has(#home.page.active) header {
+  display: none !important;
+}
+
+body:has(#home.page.active) {
+  padding-top: 0 !important;
+}
+
+body:has(#home.page.active) #home {
+  margin-top: 0 !important;
+}
 
     #home {
       background: #08080b;
